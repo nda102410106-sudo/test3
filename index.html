@@ -3,901 +3,437 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>고등학교 정보 앱</title>
+<title>용유중 진학도우미</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
-
-  :root {
-    --primary: #2563EB;
-    --primary-light: #DBEAFE;
-    --primary-dark: #1E40AF;
-    --accent: #F59E0B;
-    --accent-light: #FEF3C7;
-    --bg: #F8FAFC;
-    --surface: #FFFFFF;
-    --border: #E2E8F0;
-    --text: #0F172A;
-    --text-muted: #64748B;
-    --text-light: #94A3B8;
-    --success: #10B981;
-    --success-light: #D1FAE5;
-    --danger: #EF4444;
-    --danger-light: #FEE2E2;
-    --purple: #7C3AED;
-    --purple-light: #EDE9FE;
-    --teal: #0D9488;
-    --teal-light: #CCFBF1;
-    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
-    --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.05);
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-  body {
-    font-family: 'Noto Sans KR', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    max-width: 480px;
-    margin: 0 auto;
-  }
-
-  /* ── 로그인 화면 ── */
-  #loginScreen {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 2rem 1.5rem;
-    background: linear-gradient(160deg, #1E40AF 0%, #2563EB 50%, #3B82F6 100%);
-  }
-
-  .login-logo {
-    width: 72px; height: 72px;
-    background: rgba(255,255,255,0.2);
-    border-radius: 20px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 36px;
-    margin-bottom: 1rem;
-    backdrop-filter: blur(8px);
-    border: 1.5px solid rgba(255,255,255,0.3);
-  }
-
-  .login-title {
-    font-size: 22px; font-weight: 900;
-    color: #fff;
-    text-align: center;
-    margin-bottom: 0.25rem;
-    letter-spacing: -0.5px;
-  }
-
-  .login-subtitle {
-    font-size: 13px; color: rgba(255,255,255,0.75);
-    margin-bottom: 2.5rem;
-    text-align: center;
-  }
-
-  .login-card {
-    background: #fff;
-    border-radius: 20px;
-    padding: 2rem 1.5rem;
-    width: 100%;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
-  }
-
-  .login-card h2 {
-    font-size: 16px; font-weight: 700;
-    margin-bottom: 1.25rem;
-    color: var(--text);
-  }
-
-  .form-group { margin-bottom: 1rem; }
-
-  .form-group label {
-    display: block;
-    font-size: 12px; font-weight: 700;
-    color: var(--text-muted);
-    margin-bottom: 0.4rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-
-  .form-group input {
-    width: 100%;
-    padding: 0.75rem 1rem;
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
-    font-size: 15px;
-    font-family: inherit;
-    color: var(--text);
-    background: var(--bg);
-    transition: border-color 0.2s;
-    outline: none;
-  }
-
-  .form-group input:focus { border-color: var(--primary); background: #fff; }
-
-  .login-btn {
-    width: 100%;
-    padding: 0.875rem;
-    background: var(--primary);
-    color: #fff;
-    border: none;
-    border-radius: 12px;
-    font-size: 15px; font-weight: 700;
-    font-family: inherit;
-    cursor: pointer;
-    margin-top: 0.5rem;
-    transition: background 0.2s, transform 0.1s;
-    letter-spacing: -0.3px;
-  }
-
-  .login-btn:active { transform: scale(0.98); background: var(--primary-dark); }
-
-  .login-notice {
-    text-align: center;
-    margin-top: 1.25rem;
-    font-size: 12px;
-    color: var(--text-light);
-    line-height: 1.6;
-  }
-
-  .login-error {
-    background: var(--danger-light);
-    color: var(--danger);
-    padding: 0.625rem 0.875rem;
-    border-radius: 8px;
-    font-size: 13px;
-    margin-bottom: 1rem;
-    display: none;
-    font-weight: 500;
-  }
-
-  /* ── 메인 앱 ── */
-  #app { display: none; flex-direction: column; min-height: 100vh; }
-
-  /* 헤더 */
-  .header {
-    background: var(--primary);
-    padding: 1rem 1rem 0.875rem;
-    position: sticky; top: 0; z-index: 100;
-  }
-
-  .header-top {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 0.75rem;
-  }
-
-  .header-title {
-    font-size: 17px; font-weight: 900;
-    color: #fff; letter-spacing: -0.5px;
-  }
-
-  .header-badge {
-    background: var(--accent);
-    color: #fff;
-    font-size: 11px; font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 20px;
-  }
-
-  .header-search {
-    display: flex; align-items: center;
-    background: rgba(255,255,255,0.15);
-    border-radius: 10px;
-    padding: 0.5rem 0.75rem;
-    gap: 0.5rem;
-    border: 1px solid rgba(255,255,255,0.2);
-  }
-
-  .header-search input {
-    background: transparent;
-    border: none; outline: none;
-    font-size: 14px; color: #fff;
-    font-family: inherit;
-    flex: 1;
-    width: 100%;
-  }
-
-  .header-search input::placeholder { color: rgba(255,255,255,0.6); }
-  .header-search-icon { color: rgba(255,255,255,0.6); font-size: 14px; }
-
-  /* 바텀 네비 */
-  .bottom-nav {
-    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-    width: 100%; max-width: 480px;
-    background: #fff;
-    border-top: 1px solid var(--border);
-    display: flex;
-    z-index: 100;
-    padding-bottom: env(safe-area-inset-bottom, 0);
-  }
-
-  .nav-item {
-    flex: 1; display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    padding: 0.625rem 0;
-    cursor: pointer;
-    gap: 3px;
-    transition: color 0.2s;
-    color: var(--text-light);
-    font-size: 10px; font-weight: 700;
-    letter-spacing: 0.2px;
-    border: none; background: none; font-family: inherit;
-  }
-
-  .nav-item.active { color: var(--primary); }
-  .nav-icon { font-size: 20px; }
-
-  /* 본문 */
-  .content {
-    flex: 1;
-    padding: 1rem;
-    padding-bottom: 5rem;
-  }
-
-  /* 페이지 */
-  .page { display: none; }
-  .page.active { display: block; }
-
-  /* 카테고리 카드 */
-  .section-label {
-    font-size: 11px; font-weight: 700;
-    color: var(--text-muted);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 0.625rem;
-    margin-top: 1.25rem;
-  }
-
-  .section-label:first-child { margin-top: 0; }
-
-  .category-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
-    margin-bottom: 1rem;
-  }
-
-  .category-card {
-    background: var(--surface);
-    border-radius: 16px;
-    padding: 1.25rem 1rem;
-    box-shadow: var(--shadow);
-    cursor: pointer;
-    transition: transform 0.15s, box-shadow 0.15s;
-    border: 1.5px solid transparent;
-    display: flex; flex-direction: column;
-    gap: 0.5rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .category-card:active { transform: scale(0.97); }
-  .category-card:hover { box-shadow: var(--shadow-md); }
-
-  .category-card.ilbango { border-color: var(--primary-light); }
-  .category-card.teukseong { border-color: var(--success-light); }
-  .category-card.teungmok { border-color: var(--purple-light); }
-  .category-card.gitak { border-color: var(--accent-light); }
-
-  .cat-emoji { font-size: 28px; }
-
-  .cat-name {
-    font-size: 14px; font-weight: 700;
-    color: var(--text);
-  }
-
-  .cat-count {
-    font-size: 11px; color: var(--text-light);
-    font-weight: 500;
-  }
-
-  .cat-badge {
-    position: absolute; top: 0.75rem; right: 0.75rem;
-    font-size: 10px; font-weight: 700;
-    padding: 2px 7px; border-radius: 20px;
-  }
-
-  .cat-badge.ilbango { background: var(--primary-light); color: var(--primary-dark); }
-  .cat-badge.teukseong { background: var(--success-light); color: #065F46; }
-  .cat-badge.teungmok { background: var(--purple-light); color: #5B21B6; }
-  .cat-badge.gitak { background: var(--accent-light); color: #92400E; }
-
-  /* 설명회 섹션 */
-  .explain-card {
-    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
-    border-radius: 16px;
-    padding: 1.25rem;
-    margin-bottom: 0.75rem;
-    color: #fff;
-    display: flex; flex-direction: column; gap: 0.5rem;
-    cursor: pointer;
-    transition: transform 0.15s;
-    position: relative; overflow: hidden;
-  }
-
-  .explain-card:active { transform: scale(0.98); }
-  .explain-card::after {
-    content: '';
-    position: absolute; right: -20px; top: -20px;
-    width: 100px; height: 100px;
-    background: rgba(255,255,255,0.06);
-    border-radius: 50%;
-  }
-
-  .explain-card-label { font-size: 10px; font-weight: 700; opacity: 0.75; letter-spacing: 1px; }
-  .explain-card-title { font-size: 15px; font-weight: 700; }
-  .explain-card-date { font-size: 12px; opacity: 0.8; }
-
-  /* 공지 배너 */
-  .notice-banner {
-    background: var(--accent-light);
-    border: 1px solid #FCD34D;
-    border-radius: 12px;
-    padding: 0.75rem 1rem;
-    display: flex; align-items: center; gap: 0.75rem;
-    margin-bottom: 1rem;
-    cursor: pointer;
-  }
-
-  .notice-banner span { font-size: 15px; }
-  .notice-text { font-size: 13px; color: #92400E; font-weight: 600; flex: 1; }
-  .notice-arrow { font-size: 14px; color: #B45309; }
-
-  /* 학교 목록 */
-  .filter-bar {
-    display: flex; gap: 0.5rem;
-    overflow-x: auto;
-    padding-bottom: 0.5rem;
-    margin-bottom: 1rem;
-    -ms-overflow-style: none; scrollbar-width: none;
-  }
-
-  .filter-bar::-webkit-scrollbar { display: none; }
-
-  .filter-chip {
-    white-space: nowrap;
-    padding: 0.375rem 0.875rem;
-    border-radius: 20px;
-    font-size: 12px; font-weight: 700;
-    cursor: pointer;
-    border: 1.5px solid var(--border);
-    background: var(--surface);
-    color: var(--text-muted);
-    transition: all 0.15s;
-    font-family: inherit;
-  }
-
-  .filter-chip.active {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #fff;
-  }
-
-  .school-card {
-    background: var(--surface);
-    border-radius: 16px;
-    padding: 1.125rem;
-    box-shadow: var(--shadow);
-    margin-bottom: 0.75rem;
-    cursor: pointer;
-    transition: transform 0.15s;
-    border: 1.5px solid var(--border);
-  }
-
-  .school-card:active { transform: scale(0.98); }
-
-  .school-header {
-    display: flex; align-items: flex-start;
-    justify-content: space-between;
-    margin-bottom: 0.625rem;
-    gap: 0.75rem;
-  }
-
-  .school-name { font-size: 15px; font-weight: 700; color: var(--text); }
-
-  .school-type-badge {
-    font-size: 10px; font-weight: 700;
-    padding: 3px 8px; border-radius: 20px;
-    white-space: nowrap; flex-shrink: 0;
-  }
-
-  .school-desc {
-    font-size: 13px; color: var(--text-muted);
-    line-height: 1.5;
-    margin-bottom: 0.75rem;
-  }
-
-  .school-tags {
-    display: flex; flex-wrap: wrap; gap: 0.375rem;
-  }
-
-  .tag {
-    font-size: 11px; font-weight: 600;
-    padding: 3px 8px; border-radius: 6px;
-    display: flex; align-items: center; gap: 3px;
-  }
-
-  .tag.dorm { background: var(--primary-light); color: var(--primary-dark); }
-  .tag.bus { background: var(--success-light); color: #065F46; }
-  .tag.nodorm { background: #F1F5F9; color: var(--text-muted); }
-  .tag.nobus { background: #F1F5F9; color: var(--text-muted); }
-  .tag.region { background: var(--accent-light); color: #92400E; }
-  .tag.special { background: var(--purple-light); color: #5B21B6; }
-
-  /* 학교 상세 */
-  #schoolDetail { display: none; }
-
-  .detail-header {
-    background: var(--primary);
-    padding: 1rem;
-    display: flex; align-items: center; gap: 0.75rem;
-  }
-
-  .back-btn {
-    background: rgba(255,255,255,0.2);
-    border: none; color: #fff;
-    width: 36px; height: 36px; border-radius: 10px;
-    font-size: 18px; cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .detail-school-name { font-size: 17px; font-weight: 900; color: #fff; }
-
-  .detail-content { padding: 1rem; padding-bottom: 5rem; }
-
-  .detail-section { margin-bottom: 1.25rem; }
-
-  .detail-section-title {
-    font-size: 12px; font-weight: 700;
-    color: var(--text-muted);
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    margin-bottom: 0.625rem;
-  }
-
-  .detail-desc {
-    font-size: 14px; color: var(--text);
-    line-height: 1.7;
-    background: var(--surface);
-    border-radius: 12px;
-    padding: 1rem;
-    box-shadow: var(--shadow);
-    border: 1px solid var(--border);
-  }
-
-  .info-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
-  }
-
-  .info-item {
-    background: var(--surface);
-    border-radius: 12px;
-    padding: 0.875rem;
-    box-shadow: var(--shadow);
-    border: 1px solid var(--border);
-  }
-
-  .info-item-label { font-size: 11px; color: var(--text-muted); font-weight: 700; margin-bottom: 3px; }
-  .info-item-value { font-size: 14px; font-weight: 700; color: var(--text); }
-  .info-item-value.yes { color: var(--primary); }
-  .info-item-value.no { color: var(--text-light); }
-
-  /* 입학설명회 페이지 */
-  .explain-section { margin-bottom: 1.5rem; }
-
-  .explain-poster {
-    width: 100%;
-    border-radius: 16px;
-    background: linear-gradient(135deg, #EDE9FE 0%, #DDD6FE 100%);
-    border: 2px dashed #A78BFA;
-    min-height: 180px;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    gap: 0.5rem;
-    margin-bottom: 0.75rem;
-    overflow: hidden;
-    position: relative;
-  }
-
-  .explain-poster img {
-    width: 100%; height: 100%;
-    object-fit: cover; border-radius: 14px;
-  }
-
-  .poster-placeholder { font-size: 36px; }
-  .poster-placeholder-text { font-size: 13px; color: #7C3AED; font-weight: 600; }
-
-  .explain-info-card {
-    background: var(--surface);
-    border-radius: 16px;
-    padding: 1.125rem;
-    box-shadow: var(--shadow);
-    border: 1.5px solid var(--border);
-    margin-bottom: 0.75rem;
-  }
-
-  .explain-school-name { font-size: 16px; font-weight: 900; color: var(--text); margin-bottom: 0.875rem; }
-
-  .explain-info-row {
-    display: flex; align-items: flex-start;
-    gap: 0.75rem; margin-bottom: 0.625rem;
-    font-size: 13px;
-  }
-
-  .explain-info-label {
-    color: var(--text-muted); font-weight: 700;
-    min-width: 68px; flex-shrink: 0;
-    padding-top: 1px;
-  }
-
-  .explain-info-value { color: var(--text); line-height: 1.5; }
-
-  .apply-btn {
-    width: 100%;
-    padding: 0.875rem;
-    background: var(--primary);
-    color: #fff;
-    border: none; border-radius: 12px;
-    font-size: 14px; font-weight: 700;
-    font-family: inherit;
-    cursor: pointer;
-    margin-top: 0.5rem;
-    transition: background 0.2s, transform 0.1s;
-    text-align: center;
-    display: block;
-  }
-
-  .apply-btn:active { transform: scale(0.98); background: var(--primary-dark); }
-  .apply-btn:disabled { background: var(--border); color: var(--text-light); cursor: not-allowed; }
-
-  /* 가산점 체크 */
-  .bonus-card {
-    background: var(--surface);
-    border-radius: 16px;
-    padding: 1.125rem;
-    box-shadow: var(--shadow);
-    border: 1.5px solid var(--border);
-    margin-bottom: 0.75rem;
-  }
-
-  .bonus-row {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0.625rem 0;
-    border-bottom: 1px solid var(--border);
-    cursor: pointer;
-  }
-
-  .bonus-row:last-child { border-bottom: none; }
-
-  .bonus-school { font-size: 14px; font-weight: 600; color: var(--text); }
-  .bonus-date { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
-
-  .checkbox {
-    width: 22px; height: 22px;
-    border-radius: 6px;
-    border: 2px solid var(--border);
-    display: flex; align-items: center; justify-content: center;
-    transition: all 0.15s;
-    flex-shrink: 0;
-  }
-
-  .checkbox.checked {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #fff;
-    font-size: 12px;
-  }
-
-  /* 관리자 패널 */
-  .admin-header-bar {
-    background: #0F172A;
-    padding: 0.875rem 1rem;
-    display: flex; align-items: center; gap: 0.75rem;
-    color: #fff;
-  }
-
-  .admin-badge-header {
-    background: var(--accent);
-    color: #fff;
-    font-size: 10px; font-weight: 700;
-    padding: 2px 8px; border-radius: 20px;
-  }
-
-  .admin-section { margin-bottom: 1.25rem; }
-
-  .admin-section-title {
-    font-size: 13px; font-weight: 700;
-    color: var(--text);
-    margin-bottom: 0.75rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 2px solid var(--primary-light);
-  }
-
-  .admin-btn {
-    display: flex; align-items: center; gap: 0.75rem;
-    width: 100%;
-    padding: 0.875rem 1rem;
-    background: var(--surface);
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
-    font-size: 14px; font-weight: 600;
-    font-family: inherit;
-    color: var(--text);
-    cursor: pointer;
-    margin-bottom: 0.5rem;
-    transition: all 0.15s;
-    text-align: left;
-  }
-
-  .admin-btn:active { background: var(--bg); transform: scale(0.98); }
-  .admin-btn .btn-icon { font-size: 20px; }
-  .admin-btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
-  .admin-btn.danger { background: var(--danger-light); border-color: #FCA5A5; color: var(--danger); }
-
-  .logout-btn {
-    width: 100%;
-    padding: 0.875rem;
-    background: transparent;
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
-    font-size: 14px; font-weight: 700;
-    font-family: inherit;
-    color: var(--danger);
-    cursor: pointer;
-    margin-top: 1rem;
-    transition: all 0.15s;
-  }
-
-  .logout-btn:active { background: var(--danger-light); }
-
-  /* 모달 */
-  .modal-backdrop {
-    position: fixed; inset: 0;
-    background: rgba(0,0,0,0.5);
-    z-index: 200;
-    display: flex; align-items: flex-end; justify-content: center;
-    opacity: 0; pointer-events: none;
-    transition: opacity 0.25s;
-  }
-
-  .modal-backdrop.open { opacity: 1; pointer-events: all; }
-
-  .modal {
-    background: var(--surface);
-    border-radius: 24px 24px 0 0;
-    padding: 1.5rem 1.25rem;
-    width: 100%; max-width: 480px;
-    max-height: 90vh;
-    overflow-y: auto;
-    transform: translateY(100%);
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0));
-  }
-
-  .modal-backdrop.open .modal { transform: translateY(0); }
-
-  .modal-handle {
-    width: 36px; height: 4px;
-    background: var(--border);
-    border-radius: 2px;
-    margin: 0 auto 1.25rem;
-  }
-
-  .modal-title { font-size: 17px; font-weight: 900; margin-bottom: 1.25rem; color: var(--text); }
-
-  .modal-form-group { margin-bottom: 0.875rem; }
-
-  .modal-form-group label {
-    display: block;
-    font-size: 12px; font-weight: 700;
-    color: var(--text-muted);
-    margin-bottom: 0.375rem;
-    letter-spacing: 0.3px;
-  }
-
-  .modal-form-group input,
-  .modal-form-group select,
-  .modal-form-group textarea {
-    width: 100%;
-    padding: 0.7rem 0.875rem;
-    border: 1.5px solid var(--border);
-    border-radius: 10px;
-    font-size: 14px;
-    font-family: inherit;
-    color: var(--text);
-    background: var(--bg);
-    outline: none;
-    transition: border-color 0.2s;
-    -webkit-appearance: none;
-  }
-
-  .modal-form-group input:focus,
-  .modal-form-group select:focus,
-  .modal-form-group textarea:focus { border-color: var(--primary); background: #fff; }
-
-  .modal-form-group textarea { resize: none; min-height: 80px; line-height: 1.5; }
-
-  .toggle-group {
-    display: flex; gap: 0.5rem;
-  }
-
-  .toggle-btn {
-    flex: 1; padding: 0.6rem;
-    border: 1.5px solid var(--border);
-    border-radius: 10px;
-    font-size: 13px; font-weight: 700;
-    font-family: inherit;
-    cursor: pointer;
-    background: var(--bg);
-    color: var(--text-muted);
-    transition: all 0.15s;
-  }
-
-  .toggle-btn.active { background: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
-
-  .modal-submit {
-    width: 100%;
-    padding: 0.875rem;
-    background: var(--primary);
-    color: #fff;
-    border: none; border-radius: 12px;
-    font-size: 15px; font-weight: 700;
-    font-family: inherit;
-    cursor: pointer;
-    margin-top: 0.5rem;
-    transition: background 0.2s, transform 0.1s;
-  }
-
-  .modal-submit:active { transform: scale(0.98); background: var(--primary-dark); }
-  .modal-cancel {
-    width: 100%;
-    padding: 0.75rem;
-    background: transparent;
-    color: var(--text-muted);
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
-    font-size: 14px; font-weight: 600;
-    font-family: inherit;
-    cursor: pointer;
-    margin-top: 0.5rem;
-  }
-
-  /* 빈 상태 */
-  .empty-state {
-    text-align: center;
-    padding: 3rem 1rem;
-    color: var(--text-muted);
-  }
-
-  .empty-icon { font-size: 48px; margin-bottom: 0.75rem; }
-  .empty-text { font-size: 14px; font-weight: 600; }
-  .empty-sub { font-size: 12px; color: var(--text-light); margin-top: 0.25rem; }
-
-  /* 통계 카드 */
-  .stat-grid {
-    display: grid; grid-template-columns: 1fr 1fr;
-    gap: 0.625rem; margin-bottom: 1rem;
-  }
-
-  .stat-card {
-    background: var(--surface);
-    border-radius: 14px;
-    padding: 1rem;
-    box-shadow: var(--shadow);
-    border: 1px solid var(--border);
-  }
-
-  .stat-label { font-size: 11px; color: var(--text-muted); font-weight: 700; margin-bottom: 4px; }
-  .stat-value { font-size: 24px; font-weight: 900; color: var(--text); }
-  .stat-unit { font-size: 12px; color: var(--text-muted); font-weight: 500; }
-
-  /* 로딩 */
-  .loading-overlay {
-    position: fixed; inset: 0;
-    background: var(--primary);
-    z-index: 999;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    gap: 1rem;
-  }
-
-  .loading-logo { font-size: 48px; }
-  .loading-text { font-size: 16px; font-weight: 700; color: #fff; }
-  .loading-sub { font-size: 12px; color: rgba(255,255,255,0.6); }
-
-  /* 스크롤 */
-  ::-webkit-scrollbar { width: 4px; }
-  ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
-
-  /* 관리자 학교 관리 */
-  .admin-school-row {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0.75rem 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .admin-school-row:last-child { border-bottom: none; }
-
-  .admin-school-name { font-size: 14px; font-weight: 700; color: var(--text); }
-  .admin-school-type { font-size: 11px; color: var(--text-muted); }
-
-  .admin-school-actions { display: flex; gap: 0.375rem; }
-
-  .action-btn {
-    padding: 4px 10px;
-    border-radius: 8px;
-    font-size: 11px; font-weight: 700;
-    font-family: inherit;
-    cursor: pointer;
-    border: 1.5px solid;
-    transition: all 0.15s;
-  }
-
-  .action-btn.edit { background: var(--primary-light); border-color: #93C5FD; color: var(--primary-dark); }
-  .action-btn.delete { background: var(--danger-light); border-color: #FCA5A5; color: var(--danger); }
-
-  /* 토스트 */
-  .toast {
-    position: fixed;
-    bottom: 5.5rem;
-    left: 50%; transform: translateX(-50%) translateY(20px);
-    background: #1E293B;
-    color: #fff;
-    padding: 0.625rem 1.25rem;
-    border-radius: 100px;
-    font-size: 13px; font-weight: 600;
-    z-index: 300;
-    opacity: 0;
-    transition: all 0.3s;
-    white-space: nowrap;
-    pointer-events: none;
-  }
-
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-  /* 비밀번호 변경 */
-  .pw-field-wrap { position: relative; }
-  .pw-toggle {
-    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
-    background: none; border: none; cursor: pointer;
-    font-size: 16px; color: var(--text-muted);
-  }
+:root {
+  --navy: #0B1F4B;
+  --navy2: #162B60;
+  --blue: #2451B7;
+  --blue2: #3B6FD4;
+  --sky: #4A9EFF;
+  --gold: #F0B429;
+  --gold2: #FECF5D;
+  --bg: #F4F6FB;
+  --surface: #FFFFFF;
+  --surface2: #F8FAFF;
+  --border: #DDE4F0;
+  --text: #0B1F4B;
+  --text2: #4A5578;
+  --text3: #8A94B0;
+  --success: #0E9F6E;
+  --success-bg: #D5F5E8;
+  --danger: #E02424;
+  --danger-bg: #FDE8E8;
+  --purple: #6B4FBB;
+  --purple-bg: #EEE9FB;
+  --orange: #E07B1A;
+  --orange-bg: #FEF0DC;
+  --shadow-sm: 0 1px 4px rgba(11,31,75,0.07);
+  --shadow: 0 4px 16px rgba(11,31,75,0.10);
+  --shadow-lg: 0 12px 40px rgba(11,31,75,0.15);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+
+body{
+  font-family:'Noto Sans KR',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  max-width:480px;
+  margin:0 auto;
+  position:relative;
+}
+
+/* ── 로딩 ── */
+#loadingOverlay{
+  position:fixed;inset:0;z-index:9999;
+  background:linear-gradient(160deg,var(--navy) 0%,var(--blue) 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;
+}
+.load-emblem{
+  width:88px;height:88px;
+  background:rgba(255,255,255,0.12);
+  border-radius:24px;
+  border:2px solid rgba(255,255,255,0.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:44px;
+  animation:pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+.load-title{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:900;color:#fff;letter-spacing:-0.5px;}
+.load-sub{font-size:12px;color:rgba(255,255,255,0.55);}
+.load-bar{width:120px;height:3px;background:rgba(255,255,255,0.15);border-radius:2px;overflow:hidden;margin-top:0.5rem;}
+.load-bar-fill{height:100%;background:var(--gold);border-radius:2px;animation:loading 1.2s ease-in-out forwards;}
+@keyframes loading{from{width:0;}to{width:100%;}}
+
+/* ── 로그인 ── */
+#loginScreen{
+  min-height:100vh;display:none;flex-direction:column;
+  background:linear-gradient(160deg,var(--navy) 0%,var(--blue) 60%,#5B8DEF 100%);
+  padding:0;position:relative;overflow:hidden;
+}
+.login-deco{position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,0.05);}
+.login-deco2{position:absolute;bottom:-40px;left:-40px;width:160px;height:160px;border-radius:50%;background:rgba(240,180,41,0.12);}
+.login-top{padding:3rem 2rem 2rem;display:flex;flex-direction:column;align-items:flex-start;gap:0.5rem;position:relative;z-index:1;}
+.login-badge{background:rgba(240,180,41,0.25);border:1px solid rgba(240,180,41,0.5);color:var(--gold2);font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:0.5px;}
+.login-main-title{font-family:'Noto Serif KR',serif;font-size:28px;font-weight:900;color:#fff;line-height:1.25;letter-spacing:-1px;margin-top:0.25rem;}
+.login-main-sub{font-size:13px;color:rgba(255,255,255,0.65);margin-top:0.25rem;}
+.login-card{background:#fff;border-radius:28px 28px 0 0;padding:2rem 1.5rem 3rem;flex:1;position:relative;z-index:1;box-shadow:0 -8px 40px rgba(0,0,0,0.15);}
+.login-card-title{font-size:18px;font-weight:900;color:var(--text);margin-bottom:1.5rem;}
+.fg{margin-bottom:1rem;}
+.fg label{display:block;font-size:11px;font-weight:700;color:var(--text3);margin-bottom:0.375rem;letter-spacing:0.8px;text-transform:uppercase;}
+.fg input{width:100%;padding:0.8rem 1rem;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:15px;font-family:inherit;color:var(--text);background:var(--surface2);outline:none;transition:border-color 0.2s,box-shadow 0.2s;}
+.fg input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(36,81,183,0.1);}
+.login-btn{width:100%;padding:0.9rem;background:linear-gradient(135deg,var(--blue) 0%,var(--sky) 100%);color:#fff;border:none;border-radius:var(--radius-sm);font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:0.5rem;box-shadow:0 4px 16px rgba(36,81,183,0.3);transition:transform 0.15s,box-shadow 0.15s;letter-spacing:-0.3px;}
+.login-btn:active{transform:scale(0.97);box-shadow:0 2px 8px rgba(36,81,183,0.2);}
+.login-error{background:var(--danger-bg);color:var(--danger);padding:0.625rem 0.875rem;border-radius:8px;font-size:13px;margin-bottom:1rem;display:none;font-weight:600;border-left:3px solid var(--danger);}
+.login-notice{text-align:center;margin-top:1.25rem;font-size:11px;color:var(--text3);line-height:1.7;}
+
+/* ── 메인 앱 ── */
+#app{display:none;flex-direction:column;min-height:100vh;}
+
+.header{background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 100%);padding:0.875rem 1rem 0;position:sticky;top:0;z-index:100;}
+.header-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;}
+.header-brand{display:flex;align-items:center;gap:0.5rem;}
+.header-icon{font-size:20px;}
+.header-title{font-family:'Noto Serif KR',serif;font-size:16px;font-weight:900;color:#fff;letter-spacing:-0.5px;}
+.header-badge{background:var(--gold);color:var(--navy);font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;}
+.header-user-badge{background:rgba(255,255,255,0.15);color:#fff;font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;border:1px solid rgba(255,255,255,0.2);}
+.header-search{display:flex;align-items:center;background:rgba(255,255,255,0.12);border-radius:10px;padding:0.5rem 0.75rem;gap:0.5rem;border:1px solid rgba(255,255,255,0.18);margin-bottom:0.875rem;}
+.header-search input{background:transparent;border:none;outline:none;font-size:13px;color:#fff;font-family:inherit;flex:1;}
+.header-search input::placeholder{color:rgba(255,255,255,0.5);}
+.search-icon{color:rgba(255,255,255,0.5);font-size:13px;}
+
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid var(--border);display:flex;z-index:100;padding-bottom:env(safe-area-inset-bottom,0);box-shadow:0 -4px 20px rgba(11,31,75,0.08);}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0.6rem 0;cursor:pointer;gap:3px;color:var(--text3);font-size:10px;font-weight:700;border:none;background:none;font-family:inherit;transition:color 0.2s;letter-spacing:0.2px;}
+.nav-item.active{color:var(--blue);}
+.nav-icon{font-size:20px;}
+.nav-dot{width:4px;height:4px;border-radius:50%;background:var(--blue);margin-top:1px;display:none;}
+.nav-item.active .nav-dot{display:block;}
+
+.content{flex:1;padding:1rem;padding-bottom:5.5rem;}
+.page{display:none;}
+.page.active{display:block;}
+
+.section-label{font-size:10px;font-weight:700;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:0.625rem;margin-top:1.25rem;display:flex;align-items:center;gap:0.5rem;}
+.section-label:first-child{margin-top:0;}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+
+.hero-banner{background:linear-gradient(135deg,var(--navy) 0%,var(--blue2) 100%);border-radius:var(--radius);padding:1.25rem;margin-bottom:0.75rem;position:relative;overflow:hidden;cursor:pointer;}
+.hero-banner::before{content:'';position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,0.05);}
+.hero-banner::after{content:'';position:absolute;right:30px;bottom:-40px;width:80px;height:80px;border-radius:50%;background:rgba(240,180,41,0.15);}
+.hero-label{font-size:10px;font-weight:700;color:var(--gold2);letter-spacing:1px;margin-bottom:0.375rem;}
+.hero-title{font-size:16px;font-weight:900;color:#fff;margin-bottom:0.25rem;}
+.hero-sub{font-size:12px;color:rgba(255,255,255,0.65);}
+.hero-arrow{position:absolute;right:1.25rem;top:50%;transform:translateY(-50%);font-size:20px;color:rgba(255,255,255,0.4);}
+
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.625rem;margin-bottom:0.75rem;}
+.stat-card{background:var(--surface);border-radius:var(--radius-sm);padding:0.875rem;border:1.5px solid var(--border);box-shadow:var(--shadow-sm);}
+.stat-icon{font-size:20px;margin-bottom:0.25rem;}
+.stat-label{font-size:10px;color:var(--text3);font-weight:700;margin-bottom:2px;letter-spacing:0.3px;}
+.stat-value{font-size:26px;font-weight:900;color:var(--text);line-height:1;}
+.stat-unit{font-size:11px;color:var(--text3);font-weight:500;margin-top:1px;}
+
+.category-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.625rem;margin-bottom:0.75rem;}
+.category-card{background:var(--surface);border-radius:var(--radius);padding:1.125rem 1rem;border:1.5px solid var(--border);box-shadow:var(--shadow-sm);cursor:pointer;transition:transform 0.15s,box-shadow 0.15s;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:0.375rem;}
+.category-card:active{transform:scale(0.96);}
+.cat-stripe{position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--radius) var(--radius) 0 0;}
+.cat-stripe.c1{background:linear-gradient(90deg,var(--blue),var(--sky));}
+.cat-stripe.c2{background:linear-gradient(90deg,var(--success),#34D399);}
+.cat-stripe.c3{background:linear-gradient(90deg,var(--purple),#A78BFA);}
+.cat-stripe.c4{background:linear-gradient(90deg,var(--orange),#FBBF24);}
+.cat-emoji{font-size:26px;margin-top:0.25rem;}
+.cat-name{font-size:13px;font-weight:700;color:var(--text);}
+.cat-count{font-size:11px;color:var(--text3);font-weight:500;}
+
+.school-card{background:var(--surface);border-radius:var(--radius);padding:1.125rem;box-shadow:var(--shadow-sm);margin-bottom:0.625rem;cursor:pointer;border:1.5px solid var(--border);transition:transform 0.15s,box-shadow 0.15s;}
+.school-card:active{transform:scale(0.98);}
+.school-card:hover{box-shadow:var(--shadow);}
+.school-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0.5rem;gap:0.75rem;}
+.school-name{font-size:15px;font-weight:700;color:var(--text);}
+.type-pill{font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap;flex-shrink:0;}
+.school-desc{font-size:13px;color:var(--text2);line-height:1.55;margin-bottom:0.625rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.school-tags{display:flex;flex-wrap:wrap;gap:0.375rem;}
+.tag{font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;display:flex;align-items:center;gap:3px;}
+.tag-blue{background:var(--surface2);color:var(--blue);border:1px solid #C7D7F7;}
+.tag-green{background:var(--success-bg);color:var(--success);}
+.tag-gray{background:#F1F5F9;color:var(--text3);}
+.tag-gold{background:var(--orange-bg);color:var(--orange);}
+.tag-purple{background:var(--purple-bg);color:var(--purple);}
+
+.filter-bar{display:flex;gap:0.5rem;overflow-x:auto;padding-bottom:0.5rem;margin-bottom:0.875rem;-ms-overflow-style:none;scrollbar-width:none;}
+.filter-bar::-webkit-scrollbar{display:none;}
+.filter-chip{white-space:nowrap;padding:0.4rem 0.875rem;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;border:1.5px solid var(--border);background:var(--surface);color:var(--text2);transition:all 0.15s;font-family:inherit;}
+.filter-chip.active{background:var(--blue);border-color:var(--blue);color:#fff;}
+
+#schoolDetail{display:none;}
+.detail-header{background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 100%);padding:1rem;display:flex;align-items:center;gap:0.75rem;position:sticky;top:0;z-index:50;}
+.back-btn{background:rgba(255,255,255,0.15);border:none;color:#fff;width:36px;height:36px;border-radius:10px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.15s;}
+.back-btn:active{background:rgba(255,255,255,0.25);}
+.detail-school-name{font-size:16px;font-weight:900;color:#fff;flex:1;}
+.detail-content{padding:1rem;padding-bottom:5.5rem;}
+.detail-section{margin-bottom:1.25rem;}
+.detail-section-title{font-size:11px;font-weight:700;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-bottom:0.625rem;display:flex;align-items:center;gap:0.5rem;}
+.detail-section-title::after{content:'';flex:1;height:1px;background:var(--border);}
+.detail-desc-card{font-size:14px;color:var(--text);line-height:1.75;background:var(--surface);border-radius:var(--radius-sm);padding:1rem;border:1px solid var(--border);}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;}
+.info-item{background:var(--surface);border-radius:var(--radius-sm);padding:0.875rem;border:1px solid var(--border);}
+.info-item-label{font-size:10px;color:var(--text3);font-weight:700;margin-bottom:3px;letter-spacing:0.5px;}
+.info-item-value{font-size:14px;font-weight:700;color:var(--text);}
+.info-item-value.yes{color:var(--blue);}
+.info-item-value.no{color:var(--text3);}
+
+.poster-box{width:100%;border-radius:var(--radius);overflow:hidden;background:linear-gradient(135deg,var(--purple-bg),#DDD6FE);border:2px dashed #C4B5FD;min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;position:relative;}
+.poster-box img{width:100%;height:100%;object-fit:cover;display:block;border-radius:var(--radius);}
+.poster-ph{font-size:32px;}
+.poster-ph-text{font-size:12px;color:var(--purple);font-weight:600;}
+
+.explain-card{background:var(--surface);border-radius:var(--radius);padding:1.125rem;border:1.5px solid var(--border);margin-bottom:0.75rem;box-shadow:var(--shadow-sm);}
+.explain-school-name{font-size:16px;font-weight:900;color:var(--text);margin-bottom:0.875rem;}
+.explain-row{display:flex;align-items:flex-start;gap:0.75rem;margin-bottom:0.5rem;font-size:13px;}
+.explain-lbl{color:var(--text3);font-weight:700;min-width:72px;flex-shrink:0;padding-top:1px;font-size:12px;}
+.explain-val{color:var(--text);line-height:1.5;flex:1;}
+
+.big-btn{width:100%;padding:0.875rem;border:none;border-radius:var(--radius-sm);font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:0.5rem;transition:transform 0.1s,box-shadow 0.1s;display:block;text-align:center;text-decoration:none;}
+.big-btn:active{transform:scale(0.98);}
+.big-btn.primary{background:linear-gradient(135deg,var(--blue),var(--sky));color:#fff;box-shadow:0 4px 14px rgba(36,81,183,0.25);}
+.big-btn.success{background:var(--success-bg);color:var(--success);}
+.big-btn.disabled{background:var(--border);color:var(--text3);cursor:not-allowed;}
+.big-btn.link{background:var(--surface2);color:var(--blue);border:1.5px solid #C7D7F7;}
+
+/* ── 가산점 체크 ── */
+.bonus-section-card{
+  background:var(--surface);border-radius:var(--radius);
+  border:1.5px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;
+  margin-bottom:0.75rem;
+}
+.bonus-section-head{
+  background:linear-gradient(135deg,#7C3AED,#A78BFA);
+  padding:0.75rem 1rem;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.bonus-section-head-title{font-size:13px;font-weight:900;color:#fff;}
+.bonus-section-head-sub{font-size:11px;color:rgba(255,255,255,0.7);}
+.bonus-progress-bar-wrap{
+  background:rgba(255,255,255,0.2);
+  border-radius:4px;height:6px;margin-top:0.5rem;overflow:hidden;
+}
+.bonus-progress-bar{
+  height:100%;background:#fff;border-radius:4px;
+  transition:width 0.4s ease;
+}
+.check-row{
+  display:flex;align-items:center;gap:0.875rem;
+  padding:0.875rem 1rem;border-bottom:1px solid var(--border);
+  cursor:pointer;transition:background 0.12s;
+}
+.check-row:last-child{border-bottom:none;}
+.check-row:active{background:var(--surface2);}
+.check-row-info{flex:1;min-width:0;}
+.check-school{font-size:14px;font-weight:700;color:var(--text);}
+.check-date{font-size:11px;color:var(--text3);margin-top:2px;}
+.check-tags{display:flex;gap:0.375rem;margin-top:0.375rem;flex-wrap:wrap;}
+.check-tag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:5px;}
+.check-tag-gold{background:rgba(240,180,41,0.15);color:#B45309;}
+.check-tag-date{background:var(--surface2);color:var(--text3);border:1px solid var(--border);}
+.checkbox{
+  width:26px;height:26px;border-radius:8px;
+  border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.18s;flex-shrink:0;
+  background:var(--surface);
+}
+.checkbox.checked{
+  background:linear-gradient(135deg,var(--purple),#A78BFA);
+  border-color:var(--purple);color:#fff;font-size:14px;
+  box-shadow:0 3px 10px rgba(107,63,187,0.35);
+}
+.bonus-summary-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0.75rem 1rem;
+  background:var(--purple-bg);
+  border-top:1px solid #DDD6FE;
+}
+.bonus-summary-text{font-size:12px;font-weight:700;color:var(--purple);}
+.bonus-summary-count{
+  font-size:14px;font-weight:900;color:var(--purple);
+  background:#fff;padding:3px 10px;border-radius:20px;
+  border:1.5px solid #C4B5FD;
+}
+
+/* ── 지역 관심 체크 ── */
+.region-section-card{
+  background:var(--surface);border-radius:var(--radius);
+  border:1.5px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;
+  margin-bottom:0.75rem;
+}
+.region-section-head{
+  background:linear-gradient(135deg,#0E7490,#06B6D4);
+  padding:0.875rem 1rem;
+}
+.region-section-head-title{font-size:13px;font-weight:900;color:#fff;margin-bottom:2px;}
+.region-section-head-sub{font-size:11px;color:rgba(255,255,255,0.7);}
+.region-check-grid{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  gap:0;
+}
+.region-check-item{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:0.5rem;
+  padding:1.25rem 0.75rem;
+  cursor:pointer;
+  border-right:1px solid var(--border);
+  transition:background 0.15s;
+  position:relative;
+}
+.region-check-item:last-child{border-right:none;}
+.region-check-item:active{background:var(--surface2);}
+.region-check-item.checked{background:#ECFEFF;}
+.region-check-emoji{font-size:26px;line-height:1;}
+.region-check-name{font-size:13px;font-weight:800;color:var(--text);}
+.region-check-count{font-size:11px;color:var(--text3);font-weight:600;}
+.region-checkbox{
+  width:22px;height:22px;border-radius:6px;
+  border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.18s;
+  background:var(--surface);
+  font-size:12px;
+}
+.region-check-item.checked .region-checkbox{
+  background:linear-gradient(135deg,#0E7490,#06B6D4);
+  border-color:#0E7490;color:#fff;
+  box-shadow:0 3px 10px rgba(14,116,144,0.35);
+}
+.region-check-item.checked .region-check-name{color:#0E7490;}
+.region-summary-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0.75rem 1rem;
+  background:#ECFEFF;
+  border-top:1px solid #A5F3FC;
+}
+.region-summary-text{font-size:12px;font-weight:700;color:#0E7490;}
+.region-summary-chips{display:flex;gap:0.375rem;flex-wrap:wrap;justify-content:flex-end;}
+.region-chip{
+  font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;
+  background:#fff;border:1.5px solid #67E8F9;color:#0E7490;
+}
+
+/* 관리자 패널 */
+.admin-hero{background:linear-gradient(135deg,#0B1F4B,#162B60);margin:-1rem -1rem 1rem;padding:1.25rem 1rem;display:flex;align-items:center;gap:0.75rem;}
+.admin-hero-icon{font-size:28px;}
+.admin-hero-name{font-size:15px;font-weight:900;color:#fff;}
+.admin-hero-sub{font-size:11px;color:rgba(255,255,255,0.55);}
+.admin-gold-badge{background:var(--gold);color:var(--navy);font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;margin-left:auto;}
+.admin-section{margin-bottom:1.25rem;}
+.admin-section-title{font-size:11px;font-weight:700;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-bottom:0.625rem;display:flex;align-items:center;gap:0.5rem;}
+.admin-section-title::after{content:'';flex:1;height:1px;background:var(--border);}
+.admin-btn{display:flex;align-items:center;gap:0.75rem;width:100%;padding:0.875rem 1rem;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px;font-weight:600;font-family:inherit;color:var(--text);cursor:pointer;margin-bottom:0.5rem;transition:all 0.15s;text-align:left;box-shadow:var(--shadow-sm);}
+.admin-btn:active{background:var(--surface2);transform:scale(0.98);}
+.admin-btn .btn-icon{font-size:20px;flex-shrink:0;}
+.admin-btn.primary{background:linear-gradient(135deg,var(--blue),var(--sky));border-color:var(--blue);color:#fff;box-shadow:0 4px 14px rgba(36,81,183,0.2);}
+.admin-btn.danger{background:var(--danger-bg);border-color:#FECACA;color:var(--danger);}
+.logout-btn{width:100%;padding:0.875rem;background:transparent;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px;font-weight:700;font-family:inherit;color:var(--danger);cursor:pointer;margin-top:0.5rem;transition:all 0.15s;}
+.logout-btn:active{background:var(--danger-bg);}
+
+.guest-hero{text-align:center;padding:3rem 1rem 2rem;}
+.guest-icon{font-size:72px;margin-bottom:0.75rem;}
+.guest-title{font-size:17px;font-weight:900;color:var(--text);margin-bottom:0.375rem;}
+.guest-sub{font-size:13px;color:var(--text2);margin-bottom:1.5rem;line-height:1.65;}
+
+.modal-backdrop{position:fixed;inset:0;background:rgba(11,31,75,0.45);z-index:200;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.25s;backdrop-filter:blur(2px);}
+.modal-backdrop.open{opacity:1;pointer-events:all;}
+.modal{background:var(--surface);border-radius:24px 24px 0 0;padding:1.5rem 1.25rem;width:100%;max-width:480px;max-height:92vh;overflow-y:auto;transform:translateY(100%);transition:transform 0.32s cubic-bezier(0.4,0,0.2,1);padding-bottom:calc(1.5rem + env(safe-area-inset-bottom,0));}
+.modal-backdrop.open .modal{transform:translateY(0);}
+.modal-handle{width:36px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 1.25rem;}
+.modal-title{font-size:18px;font-weight:900;margin-bottom:1.25rem;color:var(--text);}
+.mfg{margin-bottom:0.875rem;}
+.mfg label{display:block;font-size:11px;font-weight:700;color:var(--text3);margin-bottom:0.375rem;letter-spacing:0.5px;text-transform:uppercase;}
+.mfg input,.mfg select,.mfg textarea{width:100%;padding:0.75rem 0.875rem;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px;font-family:inherit;color:var(--text);background:var(--surface2);outline:none;transition:border-color 0.2s;-webkit-appearance:none;}
+.mfg input:focus,.mfg select:focus,.mfg textarea:focus{border-color:var(--blue);background:#fff;}
+.mfg textarea{resize:none;min-height:80px;line-height:1.6;}
+.toggle-group{display:flex;gap:0.5rem;}
+.toggle-btn{flex:1;padding:0.625rem;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;background:var(--surface2);color:var(--text2);transition:all 0.15s;}
+.toggle-btn.active{border-color:var(--blue);color:var(--blue);background:#EEF3FF;}
+.modal-submit{width:100%;padding:0.9rem;background:linear-gradient(135deg,var(--blue),var(--sky));color:#fff;border:none;border-radius:var(--radius-sm);font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:0.5rem;transition:transform 0.1s;box-shadow:0 4px 14px rgba(36,81,183,0.25);}
+.modal-submit:active{transform:scale(0.98);}
+.modal-cancel{width:100%;padding:0.75rem;background:transparent;color:var(--text2);border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;margin-top:0.5rem;}
+
+.list-row{display:flex;align-items:center;justify-content:space-between;padding:0.75rem 0;border-bottom:1px solid var(--border);}
+.list-row:last-child{border-bottom:none;}
+.list-name{font-size:14px;font-weight:700;color:var(--text);}
+.list-sub{font-size:11px;color:var(--text3);}
+.list-actions{display:flex;gap:0.375rem;}
+.act-btn{padding:4px 10px;border-radius:7px;font-size:11px;font-weight:700;font-family:inherit;cursor:pointer;border:1.5px solid;transition:all 0.15s;}
+.act-btn.edit{background:var(--surface2);border-color:#C7D7F7;color:var(--blue);}
+.act-btn.del{background:var(--danger-bg);border-color:#FECACA;color:var(--danger);}
+
+.status-table{width:100%;border-collapse:collapse;font-size:12px;}
+.status-table th{background:#EEF3FF;color:var(--blue);font-weight:700;padding:0.5rem 0.75rem;text-align:left;border-bottom:2px solid #C7D7F7;}
+.status-table td{padding:0.5rem 0.75rem;border-bottom:1px solid var(--border);color:var(--text);}
+.status-table tr:last-child td{border-bottom:none;}
+.sdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle;}
+.sdot.done{background:var(--success);}
+.sdot.none{background:var(--border);}
+
+.empty-state{text-align:center;padding:3rem 1rem;color:var(--text2);}
+.empty-icon{font-size:48px;margin-bottom:0.75rem;}
+.empty-text{font-size:14px;font-weight:700;}
+.empty-sub{font-size:12px;color:var(--text3);margin-top:0.25rem;}
+
+.toast{position:fixed;bottom:5.5rem;left:50%;transform:translateX(-50%) translateY(16px);background:#0B1F4B;color:#fff;padding:0.625rem 1.25rem;border-radius:100px;font-size:13px;font-weight:600;z-index:400;opacity:0;transition:all 0.3s;white-space:nowrap;pointer-events:none;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+.pw-wrap{position:relative;}
+.pw-toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;color:var(--text3);}
+
+.link-btn{display:flex;align-items:center;gap:0.625rem;width:100%;padding:0.75rem 1rem;background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:13px;font-weight:700;font-family:inherit;color:var(--text);cursor:pointer;text-decoration:none;transition:all 0.15s;margin-top:0.5rem;}
+.link-btn:active{background:var(--border);}
+.link-btn .lb-icon{font-size:20px;flex-shrink:0;}
+.link-btn .lb-text{flex:1;}
+.link-btn .lb-arrow{color:var(--text3);font-size:14px;}
 </style>
 </head>
 <body>
 
 <!-- 로딩 -->
-<div class="loading-overlay" id="loadingOverlay">
-  <div class="loading-logo">🏫</div>
-  <div class="loading-text">고등학교 정보 앱</div>
-  <div class="loading-sub">잠시만 기다려주세요...</div>
+<div id="loadingOverlay">
+  <div class="load-emblem">🏫</div>
+  <div class="load-title">용유중 진학도우미</div>
+  <div class="load-sub">고등학교 진학 정보를 한눈에</div>
+  <div class="load-bar"><div class="load-bar-fill"></div></div>
 </div>
 
-<!-- 로그인 화면 -->
-<div id="loginScreen" style="display:none;">
-  <div class="login-logo">🏫</div>
-  <div class="login-title">고등학교 정보 앱</div>
-  <div class="login-subtitle">흩어진 고등학교 정보를 한눈에</div>
+<!-- 로그인 -->
+<div id="loginScreen">
+  <div class="login-deco"></div>
+  <div class="login-deco2"></div>
+  <div class="login-top">
+    <div class="login-badge">🏫 용유중학교 공식</div>
+    <div class="login-main-title">용유중<br>진학도우미</div>
+    <div class="login-main-sub">고등학교 진학 정보를 한눈에 확인하세요</div>
+  </div>
   <div class="login-card">
-    <h2>로그인</h2>
+    <div class="login-card-title">로그인</div>
     <div class="login-error" id="loginError">아이디 또는 비밀번호가 올바르지 않습니다.</div>
-    <div class="form-group">
+    <div class="fg">
       <label>아이디</label>
       <input type="text" id="loginId" placeholder="아이디를 입력하세요" autocomplete="off">
     </div>
-    <div class="form-group">
+    <div class="fg">
       <label>비밀번호</label>
       <input type="password" id="loginPw" placeholder="비밀번호를 입력하세요" autocomplete="off">
     </div>
     <button class="login-btn" onclick="doLogin()">로그인</button>
-    <div class="login-notice">관리자 계정으로 로그인하면<br>학교 정보를 추가·수정·삭제할 수 있습니다.</div>
+    <div class="login-notice">관리자 계정으로 로그인하면 학교 정보를<br>추가·수정·삭제할 수 있습니다.</div>
   </div>
 </div>
 
@@ -913,35 +449,45 @@
     <div class="detail-content" id="detailContent"></div>
   </div>
 
-  <!-- 메인 화면 -->
+  <!-- 메인 뷰 -->
   <div id="mainView">
     <div class="header">
       <div class="header-top">
-        <div class="header-title">🏫 고등학교 정보</div>
+        <div class="header-brand">
+          <span class="header-icon">🏫</span>
+          <div>
+            <div class="header-title">용유중 진학도우미</div>
+          </div>
+        </div>
         <div id="adminBadgeHeader" style="display:none;" class="header-badge">관리자</div>
+        <div id="userBadgeHeader" style="display:none;" class="header-user-badge"></div>
       </div>
       <div class="header-search">
-        <span class="header-search-icon">🔍</span>
-        <input type="text" placeholder="학교 이름으로 검색..." id="searchInput" oninput="onSearch()">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="학교 이름 검색..." id="searchInput" oninput="onSearch()">
       </div>
     </div>
 
     <div class="content">
-      <!-- 홈 페이지 -->
+
+      <!-- 홈 -->
       <div class="page active" id="pageHome">
-        <div class="notice-banner" onclick="goToExplain()">
-          <span>📢</span>
-          <div class="notice-text">입학설명회 일정을 확인하세요!</div>
-          <span class="notice-arrow">→</span>
+        <div class="hero-banner" onclick="goToExplain()">
+          <div class="hero-label">📢 공지사항</div>
+          <div class="hero-title">입학설명회 일정 확인</div>
+          <div class="hero-sub">신청 기간을 놓치지 마세요!</div>
+          <div class="hero-arrow">→</div>
         </div>
 
         <div class="stat-grid">
           <div class="stat-card">
+            <div class="stat-icon">🏫</div>
             <div class="stat-label">등록된 학교</div>
             <div class="stat-value" id="statTotal">0</div>
             <div class="stat-unit">개교</div>
           </div>
           <div class="stat-card">
+            <div class="stat-icon">📅</div>
             <div class="stat-label">입학설명회</div>
             <div class="stat-value" id="statExplain">0</div>
             <div class="stat-unit">건</div>
@@ -950,26 +496,26 @@
 
         <div class="section-label">학교 유형별 보기</div>
         <div class="category-grid">
-          <div class="category-card ilbango" onclick="goToList('일반고')">
-            <span class="cat-badge ilbango">일반고</span>
+          <div class="category-card" onclick="goToList('일반고')">
+            <div class="cat-stripe c1"></div>
             <div class="cat-emoji">🏫</div>
             <div class="cat-name">일반고</div>
             <div class="cat-count" id="cnt-일반고">0개교</div>
           </div>
-          <div class="category-card teukseong" onclick="goToList('특성화고')">
-            <span class="cat-badge teukseong">특성화</span>
+          <div class="category-card" onclick="goToList('특성화고')">
+            <div class="cat-stripe c2"></div>
             <div class="cat-emoji">🛠️</div>
             <div class="cat-name">특성화고</div>
             <div class="cat-count" id="cnt-특성화고">0개교</div>
           </div>
-          <div class="category-card teungmok" onclick="goToList('특목고')">
-            <span class="cat-badge teungmok">특목고</span>
+          <div class="category-card" onclick="goToList('특목고')">
+            <div class="cat-stripe c3"></div>
             <div class="cat-emoji">🔬</div>
             <div class="cat-name">특목고</div>
             <div class="cat-count" id="cnt-특목고">0개교</div>
           </div>
-          <div class="category-card gitak" onclick="goToList('그 외')">
-            <span class="cat-badge gitak">그 외</span>
+          <div class="category-card" onclick="goToList('그 외')">
+            <div class="cat-stripe c4"></div>
             <div class="cat-emoji">🌟</div>
             <div class="cat-name">그 외</div>
             <div class="cat-count" id="cnt-그 외">0개교</div>
@@ -980,8 +526,9 @@
         <div id="recentSchools"></div>
       </div>
 
-      <!-- 학교 목록 페이지 -->
+      <!-- 학교 목록 -->
       <div class="page" id="pageList">
+        <div id="filterLabel" style="font-size:18px;font-weight:900;color:var(--text);margin-bottom:0.75rem;display:none;"></div>
         <div class="filter-bar" id="regionFilter">
           <button class="filter-chip active" onclick="setRegion('전체')">전체</button>
           <button class="filter-chip" onclick="setRegion('수도권')">수도권</button>
@@ -991,105 +538,93 @@
         <div id="schoolList"></div>
       </div>
 
-      <!-- 입학설명회 페이지 -->
+      <!-- 설명회 -->
       <div class="page" id="pageExplain">
         <div class="section-label">입학설명회 일정</div>
         <div id="explainList"></div>
 
-        <div class="section-label" style="margin-top:1.5rem;">설명회 참가 체크</div>
-        <div class="bonus-card" id="bonusList">
-          <div class="empty-state">
-            <div class="empty-icon">✅</div>
-            <div class="empty-text">입학설명회를 추가하면</div>
-            <div class="empty-sub">여기서 참가 여부를 체크할 수 있어요</div>
-          </div>
-        </div>
+        <!-- ★ 가산점 체크 섹션 ★ -->
+        <div class="section-label" style="margin-top:1.25rem;">⭐ 가산점 설명회 참가 체크</div>
+        <div id="bonusSection"></div>
+
+        <!-- ★ 지역 관심 체크 섹션 ★ -->
+        <div class="section-label" style="margin-top:1.25rem;">📍 관심 지역 체크</div>
+        <div id="regionCheckSection"></div>
       </div>
 
-      <!-- 관리자 / 마이페이지 -->
+      <!-- 관리/마이페이지 -->
       <div class="page" id="pageAdmin">
         <div id="adminPanel" style="display:none;">
-          <div class="admin-header-bar" style="margin: -1rem -1rem 1rem -1rem; padding: 0.875rem 1rem;">
-            <span style="font-size:18px;">⚙️</span>
-            <span style="font-size:15px; font-weight:900; color:#fff; flex:1;">관리자 패널</span>
-            <span class="admin-badge-header">ADMIN</span>
+          <div class="admin-hero">
+            <div class="admin-hero-icon">⚙️</div>
+            <div>
+              <div class="admin-hero-name">관리자 패널</div>
+              <div class="admin-hero-sub">용유중 진학도우미 관리</div>
+            </div>
+            <div class="admin-gold-badge">ADMIN</div>
           </div>
-
           <div class="admin-section">
             <div class="admin-section-title">학교 관리</div>
-            <button class="admin-btn primary" onclick="openAddSchool()">
-              <span class="btn-icon">➕</span> 학교 추가하기
-            </button>
-            <button class="admin-btn" onclick="openManageSchools()">
-              <span class="btn-icon">📋</span> 전체 학교 목록 관리
-            </button>
+            <button class="admin-btn primary" onclick="openAddSchool()"><span class="btn-icon">➕</span>학교 추가하기</button>
+            <button class="admin-btn" onclick="openManageSchools()"><span class="btn-icon">📋</span>전체 학교 목록 관리</button>
           </div>
-
           <div class="admin-section">
             <div class="admin-section-title">입학설명회 관리</div>
-            <button class="admin-btn primary" onclick="openAddExplain()">
-              <span class="btn-icon">📅</span> 입학설명회 추가하기
-            </button>
-            <button class="admin-btn" onclick="openManageExplains()">
-              <span class="btn-icon">📋</span> 설명회 목록 관리
-            </button>
+            <button class="admin-btn primary" onclick="openAddExplain()"><span class="btn-icon">📅</span>입학설명회 추가하기</button>
+            <button class="admin-btn" onclick="openManageExplains()"><span class="btn-icon">📋</span>설명회 목록 관리</button>
+            <button class="admin-btn" onclick="openApplyStatus()"><span class="btn-icon">📊</span>학생 신청 현황 보기</button>
           </div>
-
+          <div class="admin-section">
+            <div class="admin-section-title">학생 계정 관리</div>
+            <button class="admin-btn primary" onclick="openAddStudent()"><span class="btn-icon">👤</span>학생 계정 추가하기</button>
+            <button class="admin-btn" onclick="openManageStudents()"><span class="btn-icon">📋</span>학생 계정 목록 관리</button>
+          </div>
           <div class="admin-section">
             <div class="admin-section-title">계정 설정</div>
-            <button class="admin-btn" onclick="openChangePw()">
-              <span class="btn-icon">🔒</span> 비밀번호 변경
-            </button>
+            <button class="admin-btn" onclick="openChangePw()"><span class="btn-icon">🔒</span>관리자 비밀번호 변경</button>
           </div>
-
+          <div class="admin-section">
+            <div class="admin-section-title">데이터 관리</div>
+            <button class="admin-btn danger" onclick="resetAllData()"><span class="btn-icon">🗑️</span>모든 데이터 초기화</button>
+          </div>
           <button class="logout-btn" onclick="doLogout()">🚪 로그아웃</button>
         </div>
 
         <div id="guestPanel">
-          <div style="text-align:center; padding: 3rem 1rem 1rem;">
-            <div style="font-size:64px; margin-bottom:0.75rem;">🔒</div>
-            <div style="font-size:16px; font-weight:900; color:var(--text); margin-bottom:0.375rem;">관리자 전용 메뉴</div>
-            <div style="font-size:13px; color:var(--text-muted); margin-bottom:1.5rem; line-height:1.6;">
-              관리자로 로그인해야<br>학교 정보를 수정할 수 있습니다.
-            </div>
-            <button class="login-btn" onclick="doLogout()" style="max-width:280px; margin:0 auto;">
-              관리자 로그인하기
-            </button>
+          <div class="guest-hero">
+            <div class="guest-icon">🔒</div>
+            <div class="guest-title">관리자 전용 메뉴</div>
+            <div class="guest-sub">관리자로 로그인해야<br>학교 정보를 수정할 수 있습니다.</div>
+            <button class="login-btn" onclick="doLogout()" style="max-width:260px;margin:0 auto;display:block;">관리자 로그인하기</button>
           </div>
         </div>
       </div>
-
     </div>
 
-    <!-- 바텀 네비 -->
     <nav class="bottom-nav">
-      <button class="nav-item active" onclick="showPage('pageHome', this)">
-        <span class="nav-icon">🏠</span>홈
+      <button class="nav-item active" onclick="showPage('pageHome',this)">
+        <span class="nav-icon">🏠</span>홈<div class="nav-dot"></div>
       </button>
-      <button class="nav-item" onclick="showPage('pageList', this)">
-        <span class="nav-icon">🔍</span>학교목록
+      <button class="nav-item" onclick="showPage('pageList',this)">
+        <span class="nav-icon">🔍</span>학교목록<div class="nav-dot"></div>
       </button>
-      <button class="nav-item" onclick="showPage('pageExplain', this)">
-        <span class="nav-icon">📅</span>설명회
+      <button class="nav-item" onclick="showPage('pageExplain',this)">
+        <span class="nav-icon">📅</span>설명회<div class="nav-dot"></div>
       </button>
-      <button class="nav-item" onclick="showPage('pageAdmin', this)">
-        <span class="nav-icon">⚙️</span>관리
+      <button class="nav-item" onclick="showPage('pageAdmin',this)">
+        <span class="nav-icon">⚙️</span>관리<div class="nav-dot"></div>
       </button>
     </nav>
   </div>
 </div>
 
-<!-- ─── 모달: 학교 추가 / 수정 ─── -->
+<!-- 모달: 학교 추가/수정 -->
 <div class="modal-backdrop" id="modalAddSchool">
   <div class="modal">
     <div class="modal-handle"></div>
     <div class="modal-title" id="addSchoolTitle">학교 추가</div>
-    <div class="modal-form-group">
-      <label>학교 이름 *</label>
-      <input type="text" id="inputSchoolName" placeholder="예: 서울과학고등학교">
-    </div>
-    <div class="modal-form-group">
-      <label>학교 유형 *</label>
+    <div class="mfg"><label>학교 이름 *</label><input type="text" id="inputSchoolName" placeholder="예: 서울과학고등학교"></div>
+    <div class="mfg"><label>학교 유형 *</label>
       <select id="inputSchoolType">
         <option value="">선택하세요</option>
         <option value="일반고">일반고</option>
@@ -1098,8 +633,7 @@
         <option value="그 외">그 외</option>
       </select>
     </div>
-    <div class="modal-form-group">
-      <label>지역 *</label>
+    <div class="mfg"><label>지역 *</label>
       <select id="inputSchoolRegion">
         <option value="">선택하세요</option>
         <option value="수도권">수도권</option>
@@ -1107,79 +641,51 @@
         <option value="지방">지방</option>
       </select>
     </div>
-    <div class="modal-form-group">
-      <label>학교 특징 / 설명</label>
-      <textarea id="inputSchoolDesc" placeholder="학교의 주요 특징을 입력하세요..."></textarea>
-    </div>
-    <div class="modal-form-group">
-      <label>기숙사</label>
+    <div class="mfg"><label>학교 특징 / 설명</label><textarea id="inputSchoolDesc" placeholder="학교의 주요 특징을 입력하세요..."></textarea></div>
+    <div class="mfg"><label>기숙사</label>
       <div class="toggle-group">
         <button class="toggle-btn active" id="dormYes" onclick="toggleDorm(true)">🏠 있음</button>
         <button class="toggle-btn" id="dormNo" onclick="toggleDorm(false)">❌ 없음</button>
       </div>
     </div>
-    <div class="modal-form-group">
-      <label>통학버스</label>
+    <div class="mfg"><label>통학버스</label>
       <div class="toggle-group">
         <button class="toggle-btn active" id="busYes" onclick="toggleBus(true)">🚌 있음</button>
         <button class="toggle-btn" id="busNo" onclick="toggleBus(false)">❌ 없음</button>
       </div>
     </div>
-    <div class="modal-form-group">
-      <label>홈페이지 주소</label>
-      <input type="url" id="inputSchoolUrl" placeholder="https://...">
-    </div>
+    <div class="mfg"><label>학교 홈페이지 주소</label><input type="url" id="inputSchoolUrl" placeholder="https://..."></div>
+    <div class="mfg"><label>학교 소개 쇼츠 링크 (유튜브 등)</label><input type="url" id="inputSchoolShorts" placeholder="https://youtube.com/shorts/..."></div>
+    <div class="mfg"><label>포스터 이미지 URL</label><input type="url" id="inputSchoolPoster" placeholder="이미지 주소 입력..."></div>
     <button class="modal-submit" onclick="submitSchool()">저장하기</button>
     <button class="modal-cancel" onclick="closeModal('modalAddSchool')">취소</button>
   </div>
 </div>
 
-<!-- ─── 모달: 입학설명회 추가 ─── -->
+<!-- 모달: 입학설명회 추가 -->
 <div class="modal-backdrop" id="modalAddExplain">
   <div class="modal">
     <div class="modal-handle"></div>
     <div class="modal-title" id="addExplainTitle">입학설명회 추가</div>
-    <div class="modal-form-group">
-      <label>학교 이름 *</label>
-      <input type="text" id="inputExplainSchool" placeholder="예: 서울과학고등학교">
-    </div>
-    <div class="modal-form-group">
-      <label>설명회 제목 *</label>
-      <input type="text" id="inputExplainTitle2" placeholder="예: 2025 입학설명회">
-    </div>
-    <div class="modal-form-group">
-      <label>설명회 일시 *</label>
-      <input type="text" id="inputExplainDate" placeholder="예: 2025.03.15 토요일 14:00">
-    </div>
-    <div class="modal-form-group">
-      <label>신청 기간</label>
-      <input type="text" id="inputExplainApplyPeriod" placeholder="예: 2025.03.01 ~ 2025.03.10">
-    </div>
-    <div class="modal-form-group">
-      <label>신청 링크</label>
-      <input type="url" id="inputExplainLink" placeholder="https://...">
-    </div>
-    <div class="modal-form-group">
-      <label>가산점 여부</label>
+    <div class="mfg"><label>학교 이름 *</label><input type="text" id="inputExplainSchool" placeholder="예: 서울과학고등학교"></div>
+    <div class="mfg"><label>설명회 제목 *</label><input type="text" id="inputExplainTitle2" placeholder="예: 2025 입학설명회"></div>
+    <div class="mfg"><label>설명회 일시 *</label><input type="text" id="inputExplainDate" placeholder="예: 2025.03.15 토요일 14:00"></div>
+    <div class="mfg"><label>신청 기간</label><input type="text" id="inputExplainApplyPeriod" placeholder="예: 2025.03.01 ~ 2025.03.10"></div>
+    <div class="mfg"><label>신청 링크</label><input type="url" id="inputExplainLink" placeholder="https://..."></div>
+    <div class="mfg"><label>가산점 여부</label>
       <div class="toggle-group">
         <button class="toggle-btn active" id="bonusYes" onclick="toggleBonus(true)">⭐ 있음</button>
         <button class="toggle-btn" id="bonusNo" onclick="toggleBonus(false)">없음</button>
       </div>
     </div>
-    <div class="modal-form-group">
-      <label>포스터 이미지 URL (선택)</label>
-      <input type="url" id="inputExplainPoster" placeholder="이미지 주소 입력...">
-    </div>
-    <div class="modal-form-group">
-      <label>기타 안내사항</label>
-      <textarea id="inputExplainNote" placeholder="추가 안내사항 입력..."></textarea>
-    </div>
+    <div class="mfg"><label>포스터 이미지 URL</label><input type="url" id="inputExplainPoster" placeholder="이미지 주소 입력..."></div>
+    <div class="mfg"><label>기타 안내사항</label><textarea id="inputExplainNote" placeholder="추가 안내사항 입력..."></textarea></div>
     <button class="modal-submit" onclick="submitExplain()">저장하기</button>
     <button class="modal-cancel" onclick="closeModal('modalAddExplain')">취소</button>
   </div>
 </div>
 
-<!-- ─── 모달: 학교 목록 관리 ─── -->
+<!-- 모달: 학교 목록 관리 -->
 <div class="modal-backdrop" id="modalManageSchools">
   <div class="modal">
     <div class="modal-handle"></div>
@@ -1189,7 +695,7 @@
   </div>
 </div>
 
-<!-- ─── 모달: 설명회 목록 관리 ─── -->
+<!-- 모달: 설명회 목록 관리 -->
 <div class="modal-backdrop" id="modalManageExplains">
   <div class="modal">
     <div class="modal-handle"></div>
@@ -1199,256 +705,448 @@
   </div>
 </div>
 
-<!-- ─── 모달: 비밀번호 변경 ─── -->
+<!-- 모달: 학생 계정 추가 -->
+<div class="modal-backdrop" id="modalAddStudent">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">학생 계정 추가</div>
+    <div class="mfg"><label>학생 아이디 *</label><input type="text" id="inputStudentId" placeholder="예: student01" autocomplete="off"></div>
+    <div class="mfg"><label>비밀번호 *</label>
+      <div class="pw-wrap">
+        <input type="password" id="inputStudentPw" placeholder="비밀번호를 설정하세요" autocomplete="off">
+        <button class="pw-toggle" onclick="togglePwVis('inputStudentPw')">👁</button>
+      </div>
+    </div>
+    <button class="modal-submit" onclick="submitAddStudent()">추가하기</button>
+    <button class="modal-cancel" onclick="closeModal('modalAddStudent')">취소</button>
+  </div>
+</div>
+
+<!-- 모달: 학생 계정 목록 -->
+<div class="modal-backdrop" id="modalManageStudents">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">학생 계정 목록</div>
+    <div id="manageStudentList"></div>
+    <button class="modal-cancel" onclick="closeModal('modalManageStudents')" style="margin-top:1rem;">닫기</button>
+  </div>
+</div>
+
+<!-- 모달: 신청 현황 -->
+<div class="modal-backdrop" id="modalApplyStatus">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">📊 학생 신청 현황</div>
+    <div id="applyStatusContent"></div>
+    <button class="modal-cancel" onclick="closeModal('modalApplyStatus')" style="margin-top:1rem;">닫기</button>
+  </div>
+</div>
+
+<!-- 모달: 비밀번호 변경 -->
 <div class="modal-backdrop" id="modalChangePw">
   <div class="modal">
     <div class="modal-handle"></div>
     <div class="modal-title">비밀번호 변경</div>
-    <div class="modal-form-group">
-      <label>현재 비밀번호</label>
-      <div class="pw-field-wrap">
-        <input type="password" id="inputCurrentPw" placeholder="현재 비밀번호">
-        <button class="pw-toggle" onclick="togglePwVis('inputCurrentPw')">👁</button>
-      </div>
+    <div class="mfg"><label>현재 비밀번호</label>
+      <div class="pw-wrap"><input type="password" id="inputCurrentPw" placeholder="현재 비밀번호"><button class="pw-toggle" onclick="togglePwVis('inputCurrentPw')">👁</button></div>
     </div>
-    <div class="modal-form-group">
-      <label>새 비밀번호</label>
-      <div class="pw-field-wrap">
-        <input type="password" id="inputNewPw" placeholder="새 비밀번호">
-        <button class="pw-toggle" onclick="togglePwVis('inputNewPw')">👁</button>
-      </div>
+    <div class="mfg"><label>새 비밀번호</label>
+      <div class="pw-wrap"><input type="password" id="inputNewPw" placeholder="새 비밀번호"><button class="pw-toggle" onclick="togglePwVis('inputNewPw')">👁</button></div>
     </div>
-    <div class="modal-form-group">
-      <label>새 비밀번호 확인</label>
-      <div class="pw-field-wrap">
-        <input type="password" id="inputNewPw2" placeholder="새 비밀번호 재입력">
-        <button class="pw-toggle" onclick="togglePwVis('inputNewPw2')">👁</button>
-      </div>
+    <div class="mfg"><label>새 비밀번호 확인</label>
+      <div class="pw-wrap"><input type="password" id="inputNewPw2" placeholder="새 비밀번호 재입력"><button class="pw-toggle" onclick="togglePwVis('inputNewPw2')">👁</button></div>
     </div>
     <button class="modal-submit" onclick="submitChangePw()">변경하기</button>
     <button class="modal-cancel" onclick="closeModal('modalChangePw')">취소</button>
   </div>
 </div>
 
-<!-- 토스트 -->
 <div class="toast" id="toast"></div>
 
 <script>
-// ─── 상태 ───
+// ── 상태 ──
 const ADMIN_ID = '임성완';
-let adminPw = '1234';
+
+// ── 스토리지 (localStorage 불가 환경 대응: sessionStorage → 메모리 순으로 폴백) ──
+const Store = (() => {
+  const KEY = 'yongyuHelper';
+  // 1순위: localStorage
+  // 2순위: sessionStorage
+  // 3순위: 메모리(window.__appStore)
+  function getEngine() {
+    try { localStorage.setItem('__t','1'); localStorage.removeItem('__t'); return localStorage; } catch(e) {}
+    try { sessionStorage.setItem('__t','1'); sessionStorage.removeItem('__t'); return sessionStorage; } catch(e) {}
+    return null;
+  }
+  const engine = getEngine();
+  window.__appStore = window.__appStore || null; // 메모리 폴백
+
+  return {
+    save(data) {
+      const str = JSON.stringify(data);
+      if (engine) { try { engine.setItem(KEY, str); } catch(e) {} }
+      window.__appStore = str; // 항상 메모리에도 저장
+    },
+    load() {
+      // 메모리 우선 (같은 탭 내에서는 가장 신뢰)
+      if (window.__appStore) { try { return JSON.parse(window.__appStore); } catch(e) {} }
+      if (engine) { try { const r = engine.getItem(KEY); return r ? JSON.parse(r) : null; } catch(e) {} }
+      return null;
+    },
+    clear() {
+      window.__appStore = null;
+      if (engine) { try { engine.removeItem(KEY); } catch(e) {} }
+    }
+  };
+})();
+
+const DEFAULT_SCHOOLS = [
+  { name:'서울외국어고등학교', type:'특목고', region:'수도권', desc:'외국어에 특화된 교육과정을 운영하는 특수목적고등학교입니다. 다양한 외국어 전공과 국제 교류 프로그램이 활성화되어 있습니다.', dorm:true, bus:false, url:'', shorts:'', poster:'' },
+  { name:'경기과학고등학교', type:'특목고', region:'경기도', desc:'과학 영재 교육을 위한 특수목적고등학교로, 첨단 실험 시설과 우수한 교수진을 보유하고 있습니다.', dorm:true, bus:true, url:'', shorts:'', poster:'' },
+  { name:'한국디자인고등학교', type:'특성화고', region:'수도권', desc:'디자인 분야의 전문 인재를 양성하는 특성화 고등학교입니다. 실무 중심의 교육과정을 운영합니다.', dorm:false, bus:true, url:'', shorts:'', poster:'' },
+];
+
+function getDefaults() {
+  return {
+    adminPw: '1234',
+    schools: JSON.parse(JSON.stringify(DEFAULT_SCHOOLS)),
+    explains: [],
+    students: [],
+    applyStatus: {},
+    bonusChecked: {},
+    regionChecked: {}
+  };
+}
+
+// 저장 데이터 복원 (없으면 기본값)
+const _saved = Store.load();
+const _init  = Object.assign(getDefaults(), _saved || {});
+
+let adminPw       = _init.adminPw;
+let schools       = _init.schools;
+let explains      = _init.explains;
+let students      = _init.students;
+let applyStatus   = _init.applyStatus;
+let bonusChecked  = _init.bonusChecked;
+let regionChecked = _init.regionChecked;
+
+function appSave() {
+  Store.save({ adminPw, schools, explains, students, applyStatus, bonusChecked, regionChecked });
+  // 저장 즉시 검증
+  const verify = Store.load();
+  if (!verify) console.warn('[appSave] 저장 후 재로드 실패 - 스토리지 불가 환경');
+}
+
 let isAdmin = false;
+let currentUser = '';
 let currentType = '';
 let currentRegion = '전체';
 let editingSchoolIdx = -1;
-let editingExplainIdx = -1;
-let dormVal = true;
-let busVal = true;
-let bonusVal = true;
+let dormVal = true, busVal = true, bonusVal = true;
 
-let schools = [
-  { name: '서울외국어고등학교', type: '특목고', region: '수도권', desc: '외국어에 특화된 교육과정을 운영하는 특수목적고등학교입니다. 다양한 외국어 전공과 국제 교류 프로그램이 활성화되어 있습니다.', dorm: true, bus: false, url: '' },
-  { name: '경기과학고등학교', type: '특목고', region: '경기도', desc: '과학 영재 교육을 위한 특수목적고등학교로, 첨단 실험 시설과 우수한 교수진을 보유하고 있습니다.', dorm: true, bus: true, url: '' },
-  { name: '한국디자인고등학교', type: '특성화고', region: '수도권', desc: '디자인 분야의 전문 인재를 양성하는 특성화 고등학교입니다. 실무 중심의 교육과정을 운영합니다.', dorm: false, bus: true, url: '' },
-];
-
-let explains = [];
-let bonusChecked = {};
-
-// ─── 초기화 ───
+// ── 초기화 ──
 window.onload = () => {
   setTimeout(() => {
     document.getElementById('loadingOverlay').style.display = 'none';
     document.getElementById('loginScreen').style.display = 'flex';
-  }, 1200);
+  }, 1500);
 };
 
-// ─── 로그인 ───
+// ── 현재 체크 키 (로그인한 사용자 ID 또는 'guest') ──
+function getBonusKey() {
+  if (isAdmin) return 'admin';
+  if (currentUser) return currentUser;
+  return 'guest';
+}
+
+// ── 로그인 ──
 function doLogin() {
   const id = document.getElementById('loginId').value.trim();
   const pw = document.getElementById('loginPw').value;
   const errEl = document.getElementById('loginError');
 
   if (id === ADMIN_ID && pw === adminPw) {
-    isAdmin = true;
+    isAdmin = true; currentUser = '';
     errEl.style.display = 'none';
-    document.getElementById('loginScreen').style.display = 'none';
-    document.getElementById('app').style.display = 'flex';
-    document.getElementById('app').style.flexDirection = 'column';
-    document.getElementById('adminBadgeHeader').style.display = 'block';
-    document.getElementById('adminPanel').style.display = 'block';
-    document.getElementById('guestPanel').style.display = 'none';
-    renderAll();
+    enterApp(true);
     showToast('관리자로 로그인했습니다 👋');
-  } else if (id && pw) {
-    errEl.style.display = 'block';
-  } else {
-    errEl.textContent = '아이디와 비밀번호를 입력하세요.';
-    errEl.style.display = 'block';
+    return;
   }
+  const student = students.find(s => s.id === id && s.pw === pw);
+  if (student) {
+    isAdmin = false; currentUser = id;
+    errEl.style.display = 'none';
+    enterApp(false);
+    showToast(id + '님 환영합니다 👋');
+    return;
+  }
+  errEl.textContent = id && pw ? '아이디 또는 비밀번호가 올바르지 않습니다.' : '아이디와 비밀번호를 입력하세요.';
+  errEl.style.display = 'block';
+}
+
+function enterApp(admin) {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('app').style.cssText = 'display:flex;flex-direction:column;min-height:100vh;';
+  document.getElementById('adminBadgeHeader').style.display = admin ? 'block' : 'none';
+  const ub = document.getElementById('userBadgeHeader');
+  if (!admin && currentUser) { ub.textContent = '👤 ' + currentUser; ub.style.display = 'block'; }
+  else { ub.style.display = 'none'; }
+  document.getElementById('adminPanel').style.display = admin ? 'block' : 'none';
+  document.getElementById('guestPanel').style.display = admin ? 'none' : 'block';
+  renderAll();
+  renderRegionCheck();
 }
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Enter') {
-    const ls = document.getElementById('loginScreen');
-    if (ls.style.display !== 'none') doLogin();
-  }
+  if (e.key === 'Enter' && document.getElementById('loginScreen').style.display !== 'none') doLogin();
 });
 
 function doLogout() {
-  isAdmin = false;
+  isAdmin = false; currentUser = '';
   document.getElementById('app').style.display = 'none';
-  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('loginScreen').style.cssText = 'display:flex;';
   document.getElementById('loginId').value = '';
   document.getElementById('loginPw').value = '';
   document.getElementById('loginError').style.display = 'none';
-  document.getElementById('adminBadgeHeader').style.display = 'none';
-  document.getElementById('adminPanel').style.display = 'none';
-  document.getElementById('guestPanel').style.display = 'block';
 }
 
-// ─── 렌더 ───
-function renderAll() {
-  renderHome();
-  renderSchoolList();
-  renderExplains();
-}
+// ── 렌더 ──
+function renderAll() { renderHome(); renderSchoolList(); renderExplains(); renderRegionCheck(); }
 
 function renderHome() {
-  const total = schools.length;
-  const explainCount = explains.length;
-  document.getElementById('statTotal').textContent = total;
-  document.getElementById('statExplain').textContent = explainCount;
-
+  document.getElementById('statTotal').textContent = schools.length;
+  document.getElementById('statExplain').textContent = explains.length;
   ['일반고','특성화고','특목고','그 외'].forEach(t => {
-    const cnt = schools.filter(s => s.type === t).length;
-    document.getElementById('cnt-' + t).textContent = cnt + '개교';
+    const el = document.getElementById('cnt-' + t);
+    if (el) el.textContent = schools.filter(s => s.type === t).length + '개교';
   });
-
   const recent = [...schools].slice(-3).reverse();
   const el = document.getElementById('recentSchools');
-  if (recent.length === 0) {
-    el.innerHTML = `<div class="empty-state"><div class="empty-icon">🏫</div><div class="empty-text">등록된 학교가 없습니다</div><div class="empty-sub">관리자가 학교를 추가할 수 있어요</div></div>`;
-  } else {
-    el.innerHTML = recent.map((s, i) => schoolCardHtml(s, schools.indexOf(s))).join('');
-  }
+  el.innerHTML = recent.length === 0
+    ? `<div class="empty-state"><div class="empty-icon">🏫</div><div class="empty-text">등록된 학교가 없습니다</div><div class="empty-sub">관리자가 추가할 수 있어요</div></div>`
+    : recent.map(s => schoolCardHtml(s, schools.indexOf(s))).join('');
 }
 
 function renderSchoolList() {
   let filtered = schools;
   if (currentType) filtered = filtered.filter(s => s.type === currentType);
   if (currentRegion !== '전체') filtered = filtered.filter(s => s.region === currentRegion);
-
   const q = document.getElementById('searchInput').value.trim().toLowerCase();
   if (q) filtered = filtered.filter(s => s.name.toLowerCase().includes(q));
-
   const el = document.getElementById('schoolList');
-  if (filtered.length === 0) {
-    el.innerHTML = `<div class="empty-state"><div class="empty-icon">🔍</div><div class="empty-text">검색 결과가 없습니다</div><div class="empty-sub">다른 조건으로 검색해보세요</div></div>`;
-  } else {
-    el.innerHTML = filtered.map(s => schoolCardHtml(s, schools.indexOf(s))).join('');
-  }
+  el.innerHTML = filtered.length === 0
+    ? `<div class="empty-state"><div class="empty-icon">🔍</div><div class="empty-text">검색 결과가 없습니다</div><div class="empty-sub">다른 조건으로 검색해보세요</div></div>`
+    : filtered.map(s => schoolCardHtml(s, schools.indexOf(s))).join('');
+}
+
+function typeStyle(t) {
+  const m = { '일반고':'background:#EEF3FF;color:#2451B7', '특성화고':'background:#D5F5E8;color:#0E9F6E', '특목고':'background:#EEE9FB;color:#6B4FBB', '그 외':'background:#FEF0DC;color:#E07B1A' };
+  return m[t] || '';
 }
 
 function schoolCardHtml(s, idx) {
-  const typeColors = { '일반고':'background:#DBEAFE;color:#1E40AF', '특성화고':'background:#D1FAE5;color:#065F46', '특목고':'background:#EDE9FE;color:#5B21B6', '그 외':'background:#FEF3C7;color:#92400E' };
-  const tStyle = typeColors[s.type] || '';
   return `<div class="school-card" onclick="openDetail(${idx})">
     <div class="school-header">
       <div class="school-name">${s.name}</div>
-      <span class="school-type-badge" style="${tStyle}">${s.type}</span>
+      <span class="type-pill" style="${typeStyle(s.type)}">${s.type}</span>
     </div>
     <div class="school-desc">${s.desc || '학교 설명이 없습니다.'}</div>
     <div class="school-tags">
-      <span class="tag region">📍 ${s.region}</span>
-      ${s.dorm ? '<span class="tag dorm">🏠 기숙사 있음</span>' : '<span class="tag nodorm">기숙사 없음</span>'}
-      ${s.bus ? '<span class="tag bus">🚌 통학버스 있음</span>' : '<span class="tag nobus">통학버스 없음</span>'}
+      <span class="tag tag-gold">📍 ${s.region}</span>
+      ${s.dorm ? '<span class="tag tag-blue">🏠 기숙사 있음</span>' : '<span class="tag tag-gray">기숙사 없음</span>'}
+      ${s.bus ? '<span class="tag tag-green">🚌 통학버스 있음</span>' : '<span class="tag tag-gray">통학버스 없음</span>'}
     </div>
   </div>`;
 }
 
+// ── 설명회 + 가산점 체크 렌더 ──
 function renderExplains() {
   const el = document.getElementById('explainList');
-  const bonusEl = document.getElementById('bonusList');
+  const bonusEl = document.getElementById('bonusSection');
 
+  // 설명회 목록
   if (explains.length === 0) {
-    el.innerHTML = `<div class="empty-state"><div class="empty-icon">📅</div><div class="empty-text">등록된 설명회가 없습니다</div><div class="empty-sub">관리자가 설명회를 추가할 수 있어요</div></div>`;
-    bonusEl.innerHTML = `<div class="empty-state"><div class="empty-icon">✅</div><div class="empty-text">설명회 참가 체크</div><div class="empty-sub">입학설명회를 추가하면 체크할 수 있어요</div></div>`;
+    el.innerHTML = `<div class="empty-state"><div class="empty-icon">📅</div><div class="empty-text">등록된 설명회가 없습니다</div><div class="empty-sub">관리자가 추가할 수 있어요</div></div>`;
+  } else {
+    el.innerHTML = explains.map((e, i) => {
+      const applied = currentUser && applyStatus[currentUser] && applyStatus[currentUser][i];
+      let applyBtnHtml = '';
+      if (currentUser) {
+        applyBtnHtml = `<button class="big-btn ${applied ? 'success' : 'primary'}" onclick="event.stopPropagation();toggleApply(${i})">
+          ${applied ? '✅ 신청 완료 (취소하기)' : '📝 신청하기'}
+        </button>`;
+      } else if (e.link) {
+        applyBtnHtml = `<a href="${e.link}" target="_blank" class="big-btn primary" style="display:block;text-decoration:none;">신청하러 가기 →</a>`;
+      } else {
+        applyBtnHtml = `<button class="big-btn disabled" disabled>신청 링크 미등록</button>`;
+      }
+      return `<div class="explain-card">
+        ${e.poster ? `<div class="poster-box" style="margin-bottom:0.875rem;min-height:180px;"><img src="${e.poster}" alt="포스터" onerror="this.parentNode.innerHTML='<div class=\\'poster-ph\\'>📋</div><div class=\\'poster-ph-text\\'>포스터 없음</div>'"></div>` : ''}
+        <div class="explain-school-name">${e.school}${e.bonus ? ' <span style="font-size:13px;vertical-align:middle;">⭐</span>' : ''}</div>
+        ${e.title ? `<div class="explain-row"><span class="explain-lbl">설명회명</span><span class="explain-val">${e.title}</span></div>` : ''}
+        <div class="explain-row"><span class="explain-lbl">일시</span><span class="explain-val">${e.date || '미정'}</span></div>
+        ${e.applyPeriod ? `<div class="explain-row"><span class="explain-lbl">신청기간</span><span class="explain-val">${e.applyPeriod}</span></div>` : ''}
+        ${e.link ? `<div class="explain-row"><span class="explain-lbl">신청링크</span><span class="explain-val"><a href="${e.link}" target="_blank" style="color:var(--blue);font-weight:700;word-break:break-all;">링크 바로가기 →</a></span></div>` : ''}
+        <div class="explain-row"><span class="explain-lbl">가산점</span><span class="explain-val" style="${e.bonus ? 'color:var(--gold);font-weight:700;' : ''}">${e.bonus ? '⭐ 가산점 있음' : '없음'}</span></div>
+        ${e.note ? `<div class="explain-row"><span class="explain-lbl">안내사항</span><span class="explain-val">${e.note}</span></div>` : ''}
+        ${applyBtnHtml}
+        ${isAdmin ? `<button class="modal-cancel" style="margin-top:0.375rem;" onclick="event.stopPropagation();deleteExplain(${i})">삭제</button>` : ''}
+      </div>`;
+    }).join('');
+  }
+
+  // ── 가산점 체크 섹션 ──
+  const bonusExplains = explains.map((e, i) => ({ e, i })).filter(({ e }) => e.bonus);
+  const key = getBonusKey();
+  if (!bonusChecked[key]) bonusChecked[key] = {};
+
+  if (bonusExplains.length === 0) {
+    bonusEl.innerHTML = `<div class="empty-state" style="padding:2rem 1rem;">
+      <div class="empty-icon">⭐</div>
+      <div class="empty-text">가산점 설명회가 없습니다</div>
+      <div class="empty-sub">가산점 있는 설명회가 추가되면 여기서 참가 여부를 체크하세요</div>
+    </div>`;
     return;
   }
 
-  el.innerHTML = explains.map((e, i) => `
-    <div class="explain-info-card">
-      <div class="explain-poster">
-        ${e.poster ? `<img src="${e.poster}" alt="포스터" onerror="this.parentNode.innerHTML='<div class=\\'poster-placeholder\\'>📋</div><div class=\\'poster-placeholder-text\\'>포스터 이미지 없음</div>'">` : '<div class="poster-placeholder">📋</div><div class="poster-placeholder-text">포스터 미등록</div>'}
-      </div>
-      <div class="explain-school-name">${e.school}</div>
-      ${e.title ? `<div class="explain-info-row"><span class="explain-info-label">설명회명</span><span class="explain-info-value">${e.title}</span></div>` : ''}
-      <div class="explain-info-row"><span class="explain-info-label">일시</span><span class="explain-info-value">${e.date || '미정'}</span></div>
-      ${e.applyPeriod ? `<div class="explain-info-row"><span class="explain-info-label">신청기간</span><span class="explain-info-value">${e.applyPeriod}</span></div>` : ''}
-      <div class="explain-info-row"><span class="explain-info-label">가산점</span><span class="explain-info-value" style="${e.bonus ? 'color:var(--accent);font-weight:700;' : ''}">${e.bonus ? '⭐ 가산점 있음' : '없음'}</span></div>
-      ${e.note ? `<div class="explain-info-row"><span class="explain-info-label">안내사항</span><span class="explain-info-value">${e.note}</span></div>` : ''}
-      ${e.link ? `<a href="${e.link}" target="_blank" class="apply-btn">신청하러 가기 →</a>` : `<button class="apply-btn" disabled>신청 링크 미등록</button>`}
-      ${isAdmin ? `<button class="modal-cancel" style="margin-top:0.375rem;" onclick="event.stopPropagation(); deleteExplain(${i})">삭제</button>` : ''}
-    </div>
-  `).join('');
+  const total = bonusExplains.length;
+  const checkedCount = bonusExplains.filter(({ i }) => bonusChecked[key][i]).length;
+  const pct = total > 0 ? Math.round(checkedCount / total * 100) : 0;
 
-  bonusEl.innerHTML = explains.map((e, i) => `
-    <div class="bonus-row" onclick="toggleBonus2(${i})">
-      <div>
-        <div class="bonus-school">${e.school}</div>
-        <div class="bonus-date">${e.date || '날짜 미정'} ${e.bonus ? '· ⭐ 가산점' : ''}</div>
+  bonusEl.innerHTML = `
+    <div class="bonus-section-card">
+      <div class="bonus-section-head">
+        <div>
+          <div class="bonus-section-head-title">⭐ 가산점 설명회 참가 체크</div>
+          <div class="bonus-section-head-sub">${checkedCount}/${total}개 참가 완료</div>
+          <div class="bonus-progress-bar-wrap">
+            <div class="bonus-progress-bar" style="width:${pct}%"></div>
+          </div>
+        </div>
       </div>
-      <div class="checkbox ${bonusChecked[i] ? 'checked' : ''}">${bonusChecked[i] ? '✓' : ''}</div>
-    </div>
-  `).join('');
+      ${bonusExplains.map(({ e, i }) => {
+        const checked = bonusChecked[key][i];
+        return `<div class="check-row" onclick="toggleBonusCheck(${i})">
+          <div class="check-row-info">
+            <div class="check-school">${e.school}</div>
+            <div class="check-tags">
+              ${e.date ? `<span class="check-tag check-tag-date">📅 ${e.date}</span>` : ''}
+              <span class="check-tag check-tag-gold">⭐ 가산점</span>
+              ${e.title ? `<span class="check-tag check-tag-date">${e.title}</span>` : ''}
+            </div>
+          </div>
+          <div class="checkbox ${checked ? 'checked' : ''}">${checked ? '✓' : ''}</div>
+        </div>`;
+      }).join('')}
+      <div class="bonus-summary-row">
+        <div class="bonus-summary-text">참가 완료한 가산점 설명회</div>
+        <div class="bonus-summary-count">✅ ${checkedCount}개</div>
+      </div>
+    </div>`;
 }
 
-// ─── 상세보기 ───
+// ── 학생 신청 토글 ──
+function toggleApply(explainIdx) {
+  if (!currentUser) return;
+  if (!applyStatus[currentUser]) applyStatus[currentUser] = {};
+  applyStatus[currentUser][explainIdx] = !applyStatus[currentUser][explainIdx];
+  appSave();
+  showToast(applyStatus[currentUser][explainIdx] ? '신청 완료! ✅' : '신청이 취소되었습니다');
+  renderExplains();
+}
+
+// ── 가산점 체크 토글 ──
+function toggleBonusCheck(idx) {
+  const key = getBonusKey();
+  if (!bonusChecked[key]) bonusChecked[key] = {};
+  bonusChecked[key][idx] = !bonusChecked[key][idx];
+  appSave(); renderExplains();
+  showToast(bonusChecked[key][idx] ? '참가 체크 완료! ⭐' : '체크가 해제되었습니다');
+}
+
+// ── 지역 관심 체크 토글 ──
+function toggleRegionCheck(region) {
+  const key = getBonusKey();
+  if (!regionChecked[key]) regionChecked[key] = {};
+  regionChecked[key][region] = !regionChecked[key][region];
+  appSave(); renderRegionCheck();
+  const checked = regionChecked[key][region];
+  showToast(checked ? region + ' 관심 지역 등록! 📍' : region + ' 관심 지역 해제');
+}
+
+// ── 지역 관심 체크 렌더 ──
+function renderRegionCheck() {
+  const el = document.getElementById('regionCheckSection');
+  if (!el) return;
+  const key = getBonusKey();
+  if (!regionChecked[key]) regionChecked[key] = {};
+  const rc = regionChecked[key];
+
+  const regions = [
+    { name:'수도권', emoji:'🏙️', desc:'서울·인천 등' },
+    { name:'경기도', emoji:'🌳', desc:'경기 전역' },
+    { name:'지방',   emoji:'🌄', desc:'지방 광역시 등' },
+  ];
+
+  const checkedRegions = regions.filter(r => rc[r.name]);
+
+  el.innerHTML = `
+    <div class="region-section-card">
+      <div class="region-section-head">
+        <div class="region-section-head-title">📍 관심 지역 체크</div>
+        <div class="region-section-head-sub">진학 희망 지역을 선택해두세요</div>
+      </div>
+      <div class="region-check-grid">
+        ${regions.map(r => {
+          const isChecked = !!rc[r.name];
+          const schoolCount = schools.filter(s => s.region === r.name).length;
+          return `<div class="region-check-item ${isChecked ? 'checked' : ''}" onclick="toggleRegionCheck('${r.name}')">
+            <div class="region-check-emoji">${r.emoji}</div>
+            <div class="region-check-name">${r.name}</div>
+            <div class="region-check-count">학교 ${schoolCount}개</div>
+            <div class="region-checkbox">${isChecked ? '✓' : ''}</div>
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="region-summary-row">
+        <div class="region-summary-text">
+          ${checkedRegions.length === 0 ? '관심 지역을 선택해주세요' : '관심 지역 ' + checkedRegions.length + '곳 선택됨'}
+        </div>
+        <div class="region-summary-chips">
+          ${checkedRegions.map(r => `<span class="region-chip">${r.emoji} ${r.name}</span>`).join('')}
+        </div>
+      </div>
+    </div>`;
+}
+
+// ── 상세 ──
 function openDetail(idx) {
   const s = schools[idx];
   document.getElementById('detailName').textContent = s.name;
-
-  const typeColors = { '일반고':'background:#DBEAFE;color:#1E40AF', '특성화고':'background:#D1FAE5;color:#065F46', '특목고':'background:#EDE9FE;color:#5B21B6', '그 외':'background:#FEF3C7;color:#92400E' };
-  const tStyle = typeColors[s.type] || '';
-
+  const infoGrid = `
+    <div class="info-grid">
+      <div class="info-item"><div class="info-item-label">학교 유형</div><div class="info-item-value"><span style="font-size:12px;padding:3px 9px;border-radius:20px;${typeStyle(s.type)}">${s.type}</span></div></div>
+      <div class="info-item"><div class="info-item-label">지역</div><div class="info-item-value">📍 ${s.region}</div></div>
+      <div class="info-item"><div class="info-item-label">기숙사</div><div class="info-item-value ${s.dorm?'yes':'no'}">${s.dorm?'🏠 있음':'없음'}</div></div>
+      <div class="info-item"><div class="info-item-label">통학버스</div><div class="info-item-value ${s.bus?'yes':'no'}">${s.bus?'🚌 있음':'없음'}</div></div>
+    </div>`;
+  const posterHtml = s.poster
+    ? `<div class="detail-section"><div class="detail-section-title">포스터</div><div class="poster-box"><img src="${s.poster}" alt="포스터" onerror="this.parentNode.innerHTML='<div class=\\'poster-ph\\'>📋</div><div class=\\'poster-ph-text\\'>이미지 로드 실패</div>'"></div></div>`
+    : '';
+  const linksHtml = (s.url || s.shorts) ? `<div class="detail-section"><div class="detail-section-title">링크</div>
+    ${s.url ? `<a href="${s.url}" target="_blank" class="link-btn"><span class="lb-icon">🌐</span><span class="lb-text">학교 홈페이지</span><span class="lb-arrow">→</span></a>` : ''}
+    ${s.shorts ? `<a href="${s.shorts}" target="_blank" class="link-btn"><span class="lb-icon">▶️</span><span class="lb-text">학교 소개 영상 (쇼츠)</span><span class="lb-arrow">→</span></a>` : ''}
+  </div>` : '';
+  const adminHtml = isAdmin ? `<div class="detail-section">
+    <button class="admin-btn" onclick="openEditSchool(${idx})"><span class="btn-icon">✏️</span>학교 정보 수정</button>
+    <button class="admin-btn danger" onclick="deleteSchool(${idx})"><span class="btn-icon">🗑️</span>학교 삭제</button>
+  </div>` : '';
   document.getElementById('detailContent').innerHTML = `
-    <div class="detail-section">
-      <div class="detail-section-title">학교 설명</div>
-      <div class="detail-desc">${s.desc || '등록된 설명이 없습니다.'}</div>
-    </div>
-    <div class="detail-section">
-      <div class="detail-section-title">기본 정보</div>
-      <div class="info-grid">
-        <div class="info-item">
-          <div class="info-item-label">학교 유형</div>
-          <div class="info-item-value"><span style="font-size:12px;padding:3px 8px;border-radius:20px;${tStyle}">${s.type}</span></div>
-        </div>
-        <div class="info-item">
-          <div class="info-item-label">지역</div>
-          <div class="info-item-value">📍 ${s.region}</div>
-        </div>
-        <div class="info-item">
-          <div class="info-item-label">기숙사</div>
-          <div class="info-item-value ${s.dorm ? 'yes' : 'no'}">${s.dorm ? '🏠 있음' : '없음'}</div>
-        </div>
-        <div class="info-item">
-          <div class="info-item-label">통학버스</div>
-          <div class="info-item-value ${s.bus ? 'yes' : 'no'}">${s.bus ? '🚌 있음' : '없음'}</div>
-        </div>
-      </div>
-    </div>
-    ${s.url ? `<div class="detail-section">
-      <a href="${s.url}" target="_blank" class="apply-btn" style="margin-top:0; text-decoration:none; display:block;">학교 홈페이지 →</a>
-    </div>` : ''}
-    ${isAdmin ? `<div class="detail-section">
-      <button class="admin-btn" onclick="openEditSchool(${idx})"><span class="btn-icon">✏️</span> 학교 정보 수정</button>
-      <button class="admin-btn danger" onclick="deleteSchool(${idx})"><span class="btn-icon">🗑️</span> 학교 삭제</button>
-    </div>` : ''}
-  `;
-
-  document.getElementById('schoolDetail').style.display = 'flex';
-  document.getElementById('schoolDetail').style.flexDirection = 'column';
+    ${posterHtml}
+    <div class="detail-section"><div class="detail-section-title">학교 설명</div><div class="detail-desc-card">${s.desc || '등록된 설명이 없습니다.'}</div></div>
+    <div class="detail-section"><div class="detail-section-title">기본 정보</div>${infoGrid}</div>
+    ${linksHtml}${adminHtml}`;
+  document.getElementById('schoolDetail').style.cssText = 'display:flex;flex-direction:column;';
   document.getElementById('mainView').style.display = 'none';
 }
 
@@ -1457,59 +1155,54 @@ function closeDetail() {
   document.getElementById('mainView').style.display = 'block';
 }
 
-// ─── 페이지 전환 ───
+// ── 페이지 전환 ──
 function showPage(pageId, btn) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById(pageId).classList.add('active');
   document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
-  if (pageId === 'pageList' && !currentType) currentType = '';
+  if (pageId === 'pageList') { currentType = ''; document.getElementById('filterLabel').style.display = 'none'; updateRegionChips(); }
   renderAll();
 }
 
 function goToList(type) {
-  currentType = type;
-  currentRegion = '전체';
+  currentType = type; currentRegion = '전체';
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('pageList').classList.add('active');
   const navBtns = document.querySelectorAll('.nav-item');
-  navBtns[1].click();
-  document.getElementById('filterLabel').textContent = type;
-  updateRegionChips();
-  renderSchoolList();
+  navBtns.forEach(b => b.classList.remove('active'));
+  navBtns[1].classList.add('active');
+  const lbl = document.getElementById('filterLabel');
+  lbl.textContent = type + ' 목록'; lbl.style.display = 'block';
+  updateRegionChips(); renderSchoolList();
 }
 
 function goToExplain() {
-  document.querySelectorAll('.nav-item')[2].click();
-  showPage('pageExplain', document.querySelectorAll('.nav-item')[2]);
+  const navBtns = document.querySelectorAll('.nav-item');
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('pageExplain').classList.add('active');
+  navBtns.forEach(b => b.classList.remove('active'));
+  navBtns[2].classList.add('active');
+  renderAll();
 }
 
-function setRegion(r) {
-  currentRegion = r;
-  updateRegionChips();
-  renderSchoolList();
-}
-
+function setRegion(r) { currentRegion = r; updateRegionChips(); renderSchoolList(); }
 function updateRegionChips() {
   document.querySelectorAll('#regionFilter .filter-chip').forEach(c => {
     c.classList.toggle('active', c.textContent === currentRegion);
   });
 }
+function onSearch() { renderSchoolList(); renderHome(); }
 
-function onSearch() {
-  renderSchoolList();
-  renderHome();
-}
-
-// ─── 관리자: 학교 추가/수정 ───
+// ── 학교 추가/수정 ──
 function openAddSchool() {
   editingSchoolIdx = -1;
   document.getElementById('addSchoolTitle').textContent = '학교 추가';
-  document.getElementById('inputSchoolName').value = '';
+  ['inputSchoolName','inputSchoolUrl','inputSchoolShorts','inputSchoolPoster'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('inputSchoolDesc').value = '';
   document.getElementById('inputSchoolType').value = '';
   document.getElementById('inputSchoolRegion').value = '';
-  document.getElementById('inputSchoolDesc').value = '';
-  document.getElementById('inputSchoolUrl').value = '';
-  dormVal = true; busVal = true;
-  updateDormBtns(); updateBusBtns();
+  dormVal = true; busVal = true; updateDormBtns(); updateBusBtns();
   openModal('modalAddSchool');
 }
 
@@ -1522,16 +1215,16 @@ function openEditSchool(idx) {
   document.getElementById('inputSchoolRegion').value = s.region;
   document.getElementById('inputSchoolDesc').value = s.desc;
   document.getElementById('inputSchoolUrl').value = s.url || '';
+  document.getElementById('inputSchoolShorts').value = s.shorts || '';
+  document.getElementById('inputSchoolPoster').value = s.poster || '';
   dormVal = s.dorm; busVal = s.bus;
   updateDormBtns(); updateBusBtns();
-  closeDetail();
-  openModal('modalAddSchool');
+  closeDetail(); openModal('modalAddSchool');
 }
 
 function toggleDorm(v) { dormVal = v; updateDormBtns(); }
 function toggleBus(v) { busVal = v; updateBusBtns(); }
 function toggleBonus(v) { bonusVal = v; updateBonusBtns(); }
-
 function updateDormBtns() {
   document.getElementById('dormYes').classList.toggle('active', dormVal);
   document.getElementById('dormNo').classList.toggle('active', !dormVal);
@@ -1549,36 +1242,27 @@ function submitSchool() {
   const name = document.getElementById('inputSchoolName').value.trim();
   const type = document.getElementById('inputSchoolType').value;
   const region = document.getElementById('inputSchoolRegion').value;
-  const desc = document.getElementById('inputSchoolDesc').value.trim();
-  const url = document.getElementById('inputSchoolUrl').value.trim();
-
   if (!name || !type || !region) { showToast('학교 이름, 유형, 지역은 필수입니다'); return; }
-
-  const school = { name, type, region, desc, dorm: dormVal, bus: busVal, url };
-
-  if (editingSchoolIdx >= 0) {
-    schools[editingSchoolIdx] = school;
-    showToast('학교 정보가 수정되었습니다 ✅');
-  } else {
-    schools.push(school);
-    showToast('학교가 추가되었습니다 🎉');
-  }
-
-  closeModal('modalAddSchool');
-  renderAll();
+  const school = {
+    name, type, region,
+    desc: document.getElementById('inputSchoolDesc').value.trim(),
+    dorm: dormVal, bus: busVal,
+    url: document.getElementById('inputSchoolUrl').value.trim(),
+    shorts: document.getElementById('inputSchoolShorts').value.trim(),
+    poster: document.getElementById('inputSchoolPoster').value.trim(),
+  };
+  if (editingSchoolIdx >= 0) { schools[editingSchoolIdx] = school; showToast('학교 정보가 수정되었습니다 ✅'); }
+  else { schools.push(school); showToast('학교가 추가되었습니다 🎉'); }
+  appSave(); closeModal('modalAddSchool'); renderAll();
 }
 
 function deleteSchool(idx) {
-  if (!confirm(`"${schools[idx].name}"을 삭제하시겠습니까?`)) return;
-  schools.splice(idx, 1);
-  closeDetail();
-  renderAll();
-  showToast('학교가 삭제되었습니다');
+  if (!confirm('"' + schools[idx].name + '"을 삭제하시겠습니까?')) return;
+  schools.splice(idx, 1); closeDetail(); appSave(); renderAll(); showToast('학교가 삭제되었습니다');
 }
 
-// ─── 관리자: 설명회 ───
+// ── 설명회 ──
 function openAddExplain() {
-  editingExplainIdx = -1;
   document.getElementById('addExplainTitle').textContent = '입학설명회 추가';
   ['inputExplainSchool','inputExplainTitle2','inputExplainDate','inputExplainApplyPeriod','inputExplainLink','inputExplainPoster','inputExplainNote'].forEach(id => document.getElementById(id).value = '');
   bonusVal = true; updateBonusBtns();
@@ -1587,82 +1271,157 @@ function openAddExplain() {
 
 function submitExplain() {
   const school = document.getElementById('inputExplainSchool').value.trim();
-  const title = document.getElementById('inputExplainTitle2').value.trim();
   const date = document.getElementById('inputExplainDate').value.trim();
-  const applyPeriod = document.getElementById('inputExplainApplyPeriod').value.trim();
-  const link = document.getElementById('inputExplainLink').value.trim();
-  const poster = document.getElementById('inputExplainPoster').value.trim();
-  const note = document.getElementById('inputExplainNote').value.trim();
-
   if (!school || !date) { showToast('학교 이름과 일시는 필수입니다'); return; }
-
-  const exp = { school, title, date, applyPeriod, link, poster, bonus: bonusVal, note };
-  explains.push(exp);
-  closeModal('modalAddExplain');
-  renderAll();
-  showToast('설명회가 추가되었습니다 📅');
+  explains.push({
+    school, date,
+    title: document.getElementById('inputExplainTitle2').value.trim(),
+    applyPeriod: document.getElementById('inputExplainApplyPeriod').value.trim(),
+    link: document.getElementById('inputExplainLink').value.trim(),
+    poster: document.getElementById('inputExplainPoster').value.trim(),
+    bonus: bonusVal,
+    note: document.getElementById('inputExplainNote').value.trim(),
+  });
+  closeModal('modalAddExplain'); appSave(); renderAll(); showToast('설명회가 추가되었습니다 📅');
 }
 
 function deleteExplain(idx) {
   if (!confirm('이 설명회를 삭제하시겠습니까?')) return;
-  explains.splice(idx, 1);
-  delete bonusChecked[idx];
-  renderAll();
-  showToast('삭제되었습니다');
+  for (const k in bonusChecked) delete bonusChecked[k][idx];
+  for (const sid in applyStatus) delete applyStatus[sid][idx];
+  explains.splice(idx, 1); appSave(); renderAll(); showToast('삭제되었습니다');
 }
 
 function openManageSchools() {
   const el = document.getElementById('manageSchoolList');
-  if (schools.length === 0) {
-    el.innerHTML = `<div class="empty-state"><div class="empty-icon">🏫</div><div class="empty-text">등록된 학교가 없습니다</div></div>`;
-  } else {
-    el.innerHTML = schools.map((s, i) => `
-      <div class="admin-school-row">
-        <div>
-          <div class="admin-school-name">${s.name}</div>
-          <div class="admin-school-type">${s.type} · ${s.region}</div>
-        </div>
-        <div class="admin-school-actions">
-          <button class="action-btn edit" onclick="closeModal('modalManageSchools'); openEditSchool(${i})">수정</button>
-          <button class="action-btn delete" onclick="closeModal('modalManageSchools'); deleteSchool(${i})">삭제</button>
+  el.innerHTML = schools.length === 0
+    ? `<div class="empty-state"><div class="empty-icon">🏫</div><div class="empty-text">등록된 학교가 없습니다</div></div>`
+    : schools.map((s, i) => `<div class="list-row">
+        <div><div class="list-name">${s.name}</div><div class="list-sub">${s.type} · ${s.region}</div></div>
+        <div class="list-actions">
+          <button class="act-btn edit" onclick="closeModal('modalManageSchools');openEditSchool(${i})">수정</button>
+          <button class="act-btn del" onclick="closeModal('modalManageSchools');deleteSchool(${i})">삭제</button>
         </div>
       </div>`).join('');
-  }
   openModal('modalManageSchools');
 }
 
 function openManageExplains() {
   const el = document.getElementById('manageExplainList');
-  if (explains.length === 0) {
-    el.innerHTML = `<div class="empty-state"><div class="empty-icon">📅</div><div class="empty-text">등록된 설명회가 없습니다</div></div>`;
-  } else {
-    el.innerHTML = explains.map((e, i) => `
-      <div class="admin-school-row">
-        <div>
-          <div class="admin-school-name">${e.school}</div>
-          <div class="admin-school-type">${e.date || '날짜 미정'}</div>
-        </div>
-        <div class="admin-school-actions">
-          <button class="action-btn delete" onclick="closeModal('modalManageExplains'); deleteExplain(${i})">삭제</button>
-        </div>
+  el.innerHTML = explains.length === 0
+    ? `<div class="empty-state"><div class="empty-icon">📅</div><div class="empty-text">등록된 설명회가 없습니다</div></div>`
+    : explains.map((e, i) => `<div class="list-row">
+        <div><div class="list-name">${e.school} ${e.bonus ? '⭐' : ''}</div><div class="list-sub">${e.date || '날짜 미정'}</div></div>
+        <div class="list-actions"><button class="act-btn del" onclick="closeModal('modalManageExplains');deleteExplain(${i})">삭제</button></div>
       </div>`).join('');
-  }
   openModal('modalManageExplains');
 }
 
-// ─── 가산점 체크 ───
-function toggleBonus2(idx) {
-  bonusChecked[idx] = !bonusChecked[idx];
-  renderExplains();
-  if (bonusChecked[idx]) showToast('설명회 참가 체크! ✅');
+// ── 학생 계정 ──
+function openAddStudent() {
+  document.getElementById('inputStudentId').value = '';
+  document.getElementById('inputStudentPw').value = '';
+  openModal('modalAddStudent');
+}
+function submitAddStudent() {
+  const id = document.getElementById('inputStudentId').value.trim();
+  const pw = document.getElementById('inputStudentPw').value;
+  if (!id) { showToast('아이디를 입력하세요'); return; }
+  if (!pw || pw.length < 4) { showToast('비밀번호는 4자 이상이어야 합니다'); return; }
+  if (id === ADMIN_ID) { showToast('관리자 아이디는 사용할 수 없습니다'); return; }
+  if (students.find(s => s.id === id)) { showToast('이미 존재하는 아이디입니다'); return; }
+  students.push({ id, pw });
+  appSave(); closeModal('modalAddStudent');
+  showToast('"' + id + '" 계정 추가 완료 👤');
+}
+function openManageStudents() {
+  const el = document.getElementById('manageStudentList');
+  if (students.length === 0) {
+    el.innerHTML = `<div class="empty-state"><div class="empty-icon">👤</div><div class="empty-text">등록된 학생이 없습니다</div><div class="empty-sub">학생 계정 추가하기 버튼을 눌러 추가하세요</div></div>`;
+  } else {
+    el.innerHTML = students.map((s, i) => `
+      <div class="list-row" style="flex-direction:column; align-items:stretch; gap:0.625rem; padding:0.875rem 0;">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <div>
+            <div class="list-name">👤 ${s.id}</div>
+            <div class="list-sub">비밀번호: ${'●'.repeat(Math.min(s.pw.length,8))}</div>
+          </div>
+          <button class="act-btn del" onclick="deleteStudent(${i})" style="padding:6px 14px; font-size:12px;">🗑️ 삭제</button>
+        </div>
+        <div style="display:flex; gap:0.375rem;">
+          <button class="act-btn edit" style="flex:1; text-align:center; padding:6px 0;"
+            onclick="openResetStudentPw(${i})">🔑 비밀번호 변경</button>
+        </div>
+      </div>`).join('');
+  }
+  openModal('modalManageStudents');
 }
 
-// ─── 비밀번호 변경 ───
+function openResetStudentPw(idx) {
+  const s = students[idx];
+  const newPw = prompt(`"${s.id}" 의 새 비밀번호를 입력하세요 (4자 이상):`);
+  if (newPw === null) return; // 취소
+  if (!newPw || newPw.length < 4) { showToast('비밀번호는 4자 이상이어야 합니다'); return; }
+  students[idx].pw = newPw;
+  appSave();
+  openManageStudents(); // 목록 새로고침
+  showToast('"' + s.id + '" 비밀번호 변경 완료 🔑');
+}
+
+function deleteStudent(idx) {
+  const sid = students[idx].id;
+  if (!confirm('"' + sid + '" 계정을 삭제하시겠습니까?\n해당 학생의 신청 및 체크 기록도 모두 삭제됩니다.')) return;
+  delete applyStatus[sid];
+  delete bonusChecked[sid];
+  delete regionChecked[sid];
+  students.splice(idx, 1);
+  appSave(); openManageStudents();
+  showToast('"' + sid + '" 계정이 삭제되었습니다');
+}
+
+// ── 신청 현황 ──
+function openApplyStatus() {
+  const el = document.getElementById('applyStatusContent');
+  if (explains.length === 0) {
+    el.innerHTML = `<div class="empty-state"><div class="empty-icon">📅</div><div class="empty-text">등록된 설명회가 없습니다</div></div>`;
+  } else if (students.length === 0) {
+    el.innerHTML = `<div class="empty-state"><div class="empty-icon">👤</div><div class="empty-text">등록된 학생이 없습니다</div></div>`;
+  } else {
+    let html = '';
+    explains.forEach((exp, ei) => {
+      html += `<div style="margin-bottom:1.25rem;">
+        <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:0.5rem;">
+          📅 ${exp.school}${exp.title ? ' · ' + exp.title : ''} ${exp.bonus ? '⭐' : ''}<br>
+          <span style="font-size:11px;color:var(--text3);font-weight:400;">${exp.date || '날짜 미정'}</span>
+        </div>
+        <div style="background:var(--surface);border-radius:var(--radius-sm);border:1px solid var(--border);overflow:hidden;">
+          <table class="status-table">
+            <thead><tr><th>학생</th><th>신청</th><th>가산점 체크</th></tr></thead>
+            <tbody>
+              ${students.map(st => {
+                const done = applyStatus[st.id] && applyStatus[st.id][ei];
+                const bDone = exp.bonus && bonusChecked[st.id] && bonusChecked[st.id][ei];
+                return `<tr>
+                  <td>${st.id}</td>
+                  <td><span class="sdot ${done?'done':'none'}"></span>${done ? '<span style="color:var(--success);font-weight:700;">완료</span>' : '<span style="color:var(--text3);">미신청</span>'}</td>
+                  <td>${exp.bonus ? (bDone ? '⭐ 체크' : '<span style="color:var(--text3);">미체크</span>') : '<span style="color:var(--text3);">해당없음</span>'}</td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+    });
+    el.innerHTML = html;
+  }
+  openModal('modalApplyStatus');
+}
+
+// ── 비밀번호 변경 ──
 function openChangePw() {
   ['inputCurrentPw','inputNewPw','inputNewPw2'].forEach(id => document.getElementById(id).value = '');
   openModal('modalChangePw');
 }
-
 function submitChangePw() {
   const cur = document.getElementById('inputCurrentPw').value;
   const nw = document.getElementById('inputNewPw').value;
@@ -1670,78 +1429,1635 @@ function submitChangePw() {
   if (cur !== adminPw) { showToast('현재 비밀번호가 올바르지 않습니다'); return; }
   if (!nw || nw.length < 4) { showToast('새 비밀번호는 4자 이상이어야 합니다'); return; }
   if (nw !== nw2) { showToast('새 비밀번호가 일치하지 않습니다'); return; }
-  adminPw = nw;
-  closeModal('modalChangePw');
-  showToast('비밀번호가 변경되었습니다 🔒');
+  adminPw = nw; appSave(); closeModal('modalChangePw'); showToast('비밀번호가 변경되었습니다 🔒');
 }
-
 function togglePwVis(id) {
   const el = document.getElementById(id);
   el.type = el.type === 'password' ? 'text' : 'password';
 }
 
-// ─── 모달 ───
-function openModal(id) {
-  document.getElementById(id).classList.add('open');
-}
-
-function closeModal(id) {
-  document.getElementById(id).classList.remove('open');
-}
-
+// ── 모달 ──
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 document.querySelectorAll('.modal-backdrop').forEach(bd => {
-  bd.addEventListener('click', e => {
-    if (e.target === bd) bd.classList.remove('open');
-  });
+  bd.addEventListener('click', e => { if (e.target === bd) bd.classList.remove('open'); });
 });
 
-// ─── 토스트 ───
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2500);
+// ── 전체 초기화 ──
+function resetAllData() {
+  if (!confirm('⚠️ 모든 학교, 설명회, 학생 계정 데이터가 삭제됩니다.\n정말 초기화하시겠습니까?')) return;
+  if (!confirm('마지막 확인: 이 작업은 되돌릴 수 없습니다. 계속하시겠습니까?')) return;
+
+  // 스토리지 완전 삭제
+  Store.clear();
+
+  // 변수 기본값으로 복원
+  const d   = getDefaults();
+  adminPw       = d.adminPw;
+  schools       = d.schools;
+  explains      = d.explains;
+  students      = d.students;
+  applyStatus   = d.applyStatus;
+  bonusChecked  = d.bonusChecked;
+  regionChecked = d.regionChecked;
+
+  // 기본값을 새로 저장
+  appSave();
+
+  // 화면 갱신
+  renderAll();
+  renderRegionCheck();
+
+  // 완료 팝업
+  showResetDonePopup();
 }
 
-// pageList에 label용 span 추가 (없어서 넣음)
-const pageList = document.getElementById('pageList');
-const filterLabelSpan = document.createElement('div');
-filterLabelSpan.id = 'filterLabel';
-filterLabelSpan.style.cssText = 'font-size:18px;font-weight:900;color:var(--text);margin-bottom:0.75rem;display:none;';
-pageList.insertBefore(filterLabelSpan, pageList.firstChild);
+function showResetDonePopup() {
+  // 기존 팝업이 있으면 제거
+  const existing = document.getElementById('resetDonePopup');
+  if (existing) existing.remove();
 
-// goToList 수정: 페이지 전환
-const origGoToList = goToList;
-window.goToList = function(type) {
-  currentType = type;
-  currentRegion = '전체';
-  const navBtns = document.querySelectorAll('.nav-item');
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById('pageList').classList.add('active');
-  navBtns.forEach(b => b.classList.remove('active'));
-  navBtns[1].classList.add('active');
-  const lbl = document.getElementById('filterLabel');
-  lbl.textContent = type + ' 목록';
-  lbl.style.display = 'block';
-  updateRegionChips();
-  renderSchoolList();
+  const popup = document.createElement('div');
+  popup.id = 'resetDonePopup';
+  popup.style.cssText = `
+    position:fixed; inset:0; z-index:9000;
+    background:rgba(11,31,75,0.55); backdrop-filter:blur(4px);
+    display:flex; align-items:center; justify-content:center; padding:1.5rem;
+  `;
+  popup.innerHTML = `
+    <div style="
+      background:#fff; border-radius:20px; padding:2rem 1.5rem;
+      max-width:320px; width:100%; text-align:center;
+      box-shadow:0 20px 60px rgba(11,31,75,0.25);
+      animation: popIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    ">
+      <div style="font-size:52px; margin-bottom:0.75rem;">✅</div>
+      <div style="font-size:18px; font-weight:900; color:#0B1F4B; margin-bottom:0.5rem;">
+        데이터가 초기화 되었습니다.
+      </div>
+      <div style="font-size:13px; color:#8A94B0; line-height:1.65; margin-bottom:1.5rem;">
+        모든 학교, 설명회, 학생 계정이<br>삭제되고 기본값으로 돌아왔습니다.<br>
+        관리자 비밀번호도 <b style="color:#2451B7;">1234</b>로 초기화되었습니다.
+      </div>
+      <button onclick="document.getElementById('resetDonePopup').remove()" style="
+        width:100%; padding:0.875rem;
+        background:linear-gradient(135deg,#2451B7,#4A9EFF);
+        color:#fff; border:none; border-radius:10px;
+        font-size:15px; font-weight:700; font-family:inherit; cursor:pointer;
+        box-shadow:0 4px 14px rgba(36,81,183,0.3);
+      ">확인</button>
+    </div>
+  `;
+  document.body.appendChild(popup);
+}
+
+// 팝업 애니메이션 키프레임 추가 (한 번만)
+(function() {
+  if (!document.getElementById('resetPopupStyle')) {
+    const s = document.createElement('style');
+    s.id = 'resetPopupStyle';
+    s.textContent = `@keyframes popIn { from { transform:scale(0.8); opacity:0; } to { transform:scale(1); opacity:1; } }`;
+    document.head.appendChild(s);
+  }
+})();
+
+// ── 토스트 ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+</script>
+</body><!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>용유중 진학도우미</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0B1F4B;
+  --navy2: #162B60;
+  --blue: #2451B7;
+  --blue2: #3B6FD4;
+  --sky: #4A9EFF;
+  --gold: #F0B429;
+  --gold2: #FECF5D;
+  --bg: #F4F6FB;
+  --surface: #FFFFFF;
+  --surface2: #F8FAFF;
+  --border: #DDE4F0;
+  --text: #0B1F4B;
+  --text2: #4A5578;
+  --text3: #8A94B0;
+  --success: #0E9F6E;
+  --success-bg: #D5F5E8;
+  --danger: #E02424;
+  --danger-bg: #FDE8E8;
+  --purple: #6B4FBB;
+  --purple-bg: #EEE9FB;
+  --orange: #E07B1A;
+  --orange-bg: #FEF0DC;
+  --shadow-sm: 0 1px 4px rgba(11,31,75,0.07);
+  --shadow: 0 4px 16px rgba(11,31,75,0.10);
+  --shadow-lg: 0 12px 40px rgba(11,31,75,0.15);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+
+body{
+  font-family:'Noto Sans KR',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  max-width:480px;
+  margin:0 auto;
+  position:relative;
+}
+
+/* ── 로딩 ── */
+#loadingOverlay{
+  position:fixed;inset:0;z-index:9999;
+  background:linear-gradient(160deg,var(--navy) 0%,var(--blue) 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;
+}
+.load-emblem{
+  width:88px;height:88px;
+  background:rgba(255,255,255,0.12);
+  border-radius:24px;
+  border:2px solid rgba(255,255,255,0.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:44px;
+  animation:pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+.load-title{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:900;color:#fff;letter-spacing:-0.5px;}
+.load-sub{font-size:12px;color:rgba(255,255,255,0.55);}
+.load-bar{width:120px;height:3px;background:rgba(255,255,255,0.15);border-radius:2px;overflow:hidden;margin-top:0.5rem;}
+.load-bar-fill{height:100%;background:var(--gold);border-radius:2px;animation:loading 1.2s ease-in-out forwards;}
+@keyframes loading{from{width:0;}to{width:100%;}}
+
+/* ── 로그인 ── */
+#loginScreen{
+  min-height:100vh;display:none;flex-direction:column;
+  background:linear-gradient(160deg,var(--navy) 0%,var(--blue) 60%,#5B8DEF 100%);
+  padding:0;position:relative;overflow:hidden;
+}
+.login-deco{position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,0.05);}
+.login-deco2{position:absolute;bottom:-40px;left:-40px;width:160px;height:160px;border-radius:50%;background:rgba(240,180,41,0.12);}
+.login-top{padding:3rem 2rem 2rem;display:flex;flex-direction:column;align-items:flex-start;gap:0.5rem;position:relative;z-index:1;}
+.login-badge{background:rgba(240,180,41,0.25);border:1px solid rgba(240,180,41,0.5);color:var(--gold2);font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:0.5px;}
+.login-main-title{font-family:'Noto Serif KR',serif;font-size:28px;font-weight:900;color:#fff;line-height:1.25;letter-spacing:-1px;margin-top:0.25rem;}
+.login-main-sub{font-size:13px;color:rgba(255,255,255,0.65);margin-top:0.25rem;}
+.login-card{background:#fff;border-radius:28px 28px 0 0;padding:2rem 1.5rem 3rem;flex:1;position:relative;z-index:1;box-shadow:0 -8px 40px rgba(0,0,0,0.15);}
+.login-card-title{font-size:18px;font-weight:900;color:var(--text);margin-bottom:1.5rem;}
+.fg{margin-bottom:1rem;}
+.fg label{display:block;font-size:11px;font-weight:700;color:var(--text3);margin-bottom:0.375rem;letter-spacing:0.8px;text-transform:uppercase;}
+.fg input{width:100%;padding:0.8rem 1rem;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:15px;font-family:inherit;color:var(--text);background:var(--surface2);outline:none;transition:border-color 0.2s,box-shadow 0.2s;}
+.fg input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(36,81,183,0.1);}
+.login-btn{width:100%;padding:0.9rem;background:linear-gradient(135deg,var(--blue) 0%,var(--sky) 100%);color:#fff;border:none;border-radius:var(--radius-sm);font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:0.5rem;box-shadow:0 4px 16px rgba(36,81,183,0.3);transition:transform 0.15s,box-shadow 0.15s;letter-spacing:-0.3px;}
+.login-btn:active{transform:scale(0.97);box-shadow:0 2px 8px rgba(36,81,183,0.2);}
+.login-error{background:var(--danger-bg);color:var(--danger);padding:0.625rem 0.875rem;border-radius:8px;font-size:13px;margin-bottom:1rem;display:none;font-weight:600;border-left:3px solid var(--danger);}
+.login-notice{text-align:center;margin-top:1.25rem;font-size:11px;color:var(--text3);line-height:1.7;}
+
+/* ── 메인 앱 ── */
+#app{display:none;flex-direction:column;min-height:100vh;}
+
+.header{background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 100%);padding:0.875rem 1rem 0;position:sticky;top:0;z-index:100;}
+.header-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;}
+.header-brand{display:flex;align-items:center;gap:0.5rem;}
+.header-icon{font-size:20px;}
+.header-title{font-family:'Noto Serif KR',serif;font-size:16px;font-weight:900;color:#fff;letter-spacing:-0.5px;}
+.header-badge{background:var(--gold);color:var(--navy);font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;}
+.header-user-badge{background:rgba(255,255,255,0.15);color:#fff;font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;border:1px solid rgba(255,255,255,0.2);}
+.header-search{display:flex;align-items:center;background:rgba(255,255,255,0.12);border-radius:10px;padding:0.5rem 0.75rem;gap:0.5rem;border:1px solid rgba(255,255,255,0.18);margin-bottom:0.875rem;}
+.header-search input{background:transparent;border:none;outline:none;font-size:13px;color:#fff;font-family:inherit;flex:1;}
+.header-search input::placeholder{color:rgba(255,255,255,0.5);}
+.search-icon{color:rgba(255,255,255,0.5);font-size:13px;}
+
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid var(--border);display:flex;z-index:100;padding-bottom:env(safe-area-inset-bottom,0);box-shadow:0 -4px 20px rgba(11,31,75,0.08);}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0.6rem 0;cursor:pointer;gap:3px;color:var(--text3);font-size:10px;font-weight:700;border:none;background:none;font-family:inherit;transition:color 0.2s;letter-spacing:0.2px;}
+.nav-item.active{color:var(--blue);}
+.nav-icon{font-size:20px;}
+.nav-dot{width:4px;height:4px;border-radius:50%;background:var(--blue);margin-top:1px;display:none;}
+.nav-item.active .nav-dot{display:block;}
+
+.content{flex:1;padding:1rem;padding-bottom:5.5rem;}
+.page{display:none;}
+.page.active{display:block;}
+
+.section-label{font-size:10px;font-weight:700;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:0.625rem;margin-top:1.25rem;display:flex;align-items:center;gap:0.5rem;}
+.section-label:first-child{margin-top:0;}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+
+.hero-banner{background:linear-gradient(135deg,var(--navy) 0%,var(--blue2) 100%);border-radius:var(--radius);padding:1.25rem;margin-bottom:0.75rem;position:relative;overflow:hidden;cursor:pointer;}
+.hero-banner::before{content:'';position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,0.05);}
+.hero-banner::after{content:'';position:absolute;right:30px;bottom:-40px;width:80px;height:80px;border-radius:50%;background:rgba(240,180,41,0.15);}
+.hero-label{font-size:10px;font-weight:700;color:var(--gold2);letter-spacing:1px;margin-bottom:0.375rem;}
+.hero-title{font-size:16px;font-weight:900;color:#fff;margin-bottom:0.25rem;}
+.hero-sub{font-size:12px;color:rgba(255,255,255,0.65);}
+.hero-arrow{position:absolute;right:1.25rem;top:50%;transform:translateY(-50%);font-size:20px;color:rgba(255,255,255,0.4);}
+
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.625rem;margin-bottom:0.75rem;}
+.stat-card{background:var(--surface);border-radius:var(--radius-sm);padding:0.875rem;border:1.5px solid var(--border);box-shadow:var(--shadow-sm);}
+.stat-icon{font-size:20px;margin-bottom:0.25rem;}
+.stat-label{font-size:10px;color:var(--text3);font-weight:700;margin-bottom:2px;letter-spacing:0.3px;}
+.stat-value{font-size:26px;font-weight:900;color:var(--text);line-height:1;}
+.stat-unit{font-size:11px;color:var(--text3);font-weight:500;margin-top:1px;}
+
+.category-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.625rem;margin-bottom:0.75rem;}
+.category-card{background:var(--surface);border-radius:var(--radius);padding:1.125rem 1rem;border:1.5px solid var(--border);box-shadow:var(--shadow-sm);cursor:pointer;transition:transform 0.15s,box-shadow 0.15s;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:0.375rem;}
+.category-card:active{transform:scale(0.96);}
+.cat-stripe{position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--radius) var(--radius) 0 0;}
+.cat-stripe.c1{background:linear-gradient(90deg,var(--blue),var(--sky));}
+.cat-stripe.c2{background:linear-gradient(90deg,var(--success),#34D399);}
+.cat-stripe.c3{background:linear-gradient(90deg,var(--purple),#A78BFA);}
+.cat-stripe.c4{background:linear-gradient(90deg,var(--orange),#FBBF24);}
+.cat-emoji{font-size:26px;margin-top:0.25rem;}
+.cat-name{font-size:13px;font-weight:700;color:var(--text);}
+.cat-count{font-size:11px;color:var(--text3);font-weight:500;}
+
+.school-card{background:var(--surface);border-radius:var(--radius);padding:1.125rem;box-shadow:var(--shadow-sm);margin-bottom:0.625rem;cursor:pointer;border:1.5px solid var(--border);transition:transform 0.15s,box-shadow 0.15s;}
+.school-card:active{transform:scale(0.98);}
+.school-card:hover{box-shadow:var(--shadow);}
+.school-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0.5rem;gap:0.75rem;}
+.school-name{font-size:15px;font-weight:700;color:var(--text);}
+.type-pill{font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap;flex-shrink:0;}
+.school-desc{font-size:13px;color:var(--text2);line-height:1.55;margin-bottom:0.625rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.school-tags{display:flex;flex-wrap:wrap;gap:0.375rem;}
+.tag{font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;display:flex;align-items:center;gap:3px;}
+.tag-blue{background:var(--surface2);color:var(--blue);border:1px solid #C7D7F7;}
+.tag-green{background:var(--success-bg);color:var(--success);}
+.tag-gray{background:#F1F5F9;color:var(--text3);}
+.tag-gold{background:var(--orange-bg);color:var(--orange);}
+.tag-purple{background:var(--purple-bg);color:var(--purple);}
+
+.filter-bar{display:flex;gap:0.5rem;overflow-x:auto;padding-bottom:0.5rem;margin-bottom:0.875rem;-ms-overflow-style:none;scrollbar-width:none;}
+.filter-bar::-webkit-scrollbar{display:none;}
+.filter-chip{white-space:nowrap;padding:0.4rem 0.875rem;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;border:1.5px solid var(--border);background:var(--surface);color:var(--text2);transition:all 0.15s;font-family:inherit;}
+.filter-chip.active{background:var(--blue);border-color:var(--blue);color:#fff;}
+
+#schoolDetail{display:none;}
+.detail-header{background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 100%);padding:1rem;display:flex;align-items:center;gap:0.75rem;position:sticky;top:0;z-index:50;}
+.back-btn{background:rgba(255,255,255,0.15);border:none;color:#fff;width:36px;height:36px;border-radius:10px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.15s;}
+.back-btn:active{background:rgba(255,255,255,0.25);}
+.detail-school-name{font-size:16px;font-weight:900;color:#fff;flex:1;}
+.detail-content{padding:1rem;padding-bottom:5.5rem;}
+.detail-section{margin-bottom:1.25rem;}
+.detail-section-title{font-size:11px;font-weight:700;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-bottom:0.625rem;display:flex;align-items:center;gap:0.5rem;}
+.detail-section-title::after{content:'';flex:1;height:1px;background:var(--border);}
+.detail-desc-card{font-size:14px;color:var(--text);line-height:1.75;background:var(--surface);border-radius:var(--radius-sm);padding:1rem;border:1px solid var(--border);}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;}
+.info-item{background:var(--surface);border-radius:var(--radius-sm);padding:0.875rem;border:1px solid var(--border);}
+.info-item-label{font-size:10px;color:var(--text3);font-weight:700;margin-bottom:3px;letter-spacing:0.5px;}
+.info-item-value{font-size:14px;font-weight:700;color:var(--text);}
+.info-item-value.yes{color:var(--blue);}
+.info-item-value.no{color:var(--text3);}
+
+.poster-box{width:100%;border-radius:var(--radius);overflow:hidden;background:linear-gradient(135deg,var(--purple-bg),#DDD6FE);border:2px dashed #C4B5FD;min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;position:relative;}
+.poster-box img{width:100%;height:100%;object-fit:cover;display:block;border-radius:var(--radius);}
+.poster-ph{font-size:32px;}
+.poster-ph-text{font-size:12px;color:var(--purple);font-weight:600;}
+
+.explain-card{background:var(--surface);border-radius:var(--radius);padding:1.125rem;border:1.5px solid var(--border);margin-bottom:0.75rem;box-shadow:var(--shadow-sm);}
+.explain-school-name{font-size:16px;font-weight:900;color:var(--text);margin-bottom:0.875rem;}
+.explain-row{display:flex;align-items:flex-start;gap:0.75rem;margin-bottom:0.5rem;font-size:13px;}
+.explain-lbl{color:var(--text3);font-weight:700;min-width:72px;flex-shrink:0;padding-top:1px;font-size:12px;}
+.explain-val{color:var(--text);line-height:1.5;flex:1;}
+
+.big-btn{width:100%;padding:0.875rem;border:none;border-radius:var(--radius-sm);font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:0.5rem;transition:transform 0.1s,box-shadow 0.1s;display:block;text-align:center;text-decoration:none;}
+.big-btn:active{transform:scale(0.98);}
+.big-btn.primary{background:linear-gradient(135deg,var(--blue),var(--sky));color:#fff;box-shadow:0 4px 14px rgba(36,81,183,0.25);}
+.big-btn.success{background:var(--success-bg);color:var(--success);}
+.big-btn.disabled{background:var(--border);color:var(--text3);cursor:not-allowed;}
+.big-btn.link{background:var(--surface2);color:var(--blue);border:1.5px solid #C7D7F7;}
+
+/* ── 가산점 체크 ── */
+.bonus-section-card{
+  background:var(--surface);border-radius:var(--radius);
+  border:1.5px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;
+  margin-bottom:0.75rem;
+}
+.bonus-section-head{
+  background:linear-gradient(135deg,#7C3AED,#A78BFA);
+  padding:0.75rem 1rem;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.bonus-section-head-title{font-size:13px;font-weight:900;color:#fff;}
+.bonus-section-head-sub{font-size:11px;color:rgba(255,255,255,0.7);}
+.bonus-progress-bar-wrap{
+  background:rgba(255,255,255,0.2);
+  border-radius:4px;height:6px;margin-top:0.5rem;overflow:hidden;
+}
+.bonus-progress-bar{
+  height:100%;background:#fff;border-radius:4px;
+  transition:width 0.4s ease;
+}
+.check-row{
+  display:flex;align-items:center;gap:0.875rem;
+  padding:0.875rem 1rem;border-bottom:1px solid var(--border);
+  cursor:pointer;transition:background 0.12s;
+}
+.check-row:last-child{border-bottom:none;}
+.check-row:active{background:var(--surface2);}
+.check-row-info{flex:1;min-width:0;}
+.check-school{font-size:14px;font-weight:700;color:var(--text);}
+.check-date{font-size:11px;color:var(--text3);margin-top:2px;}
+.check-tags{display:flex;gap:0.375rem;margin-top:0.375rem;flex-wrap:wrap;}
+.check-tag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:5px;}
+.check-tag-gold{background:rgba(240,180,41,0.15);color:#B45309;}
+.check-tag-date{background:var(--surface2);color:var(--text3);border:1px solid var(--border);}
+.checkbox{
+  width:26px;height:26px;border-radius:8px;
+  border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.18s;flex-shrink:0;
+  background:var(--surface);
+}
+.checkbox.checked{
+  background:linear-gradient(135deg,var(--purple),#A78BFA);
+  border-color:var(--purple);color:#fff;font-size:14px;
+  box-shadow:0 3px 10px rgba(107,63,187,0.35);
+}
+.bonus-summary-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0.75rem 1rem;
+  background:var(--purple-bg);
+  border-top:1px solid #DDD6FE;
+}
+.bonus-summary-text{font-size:12px;font-weight:700;color:var(--purple);}
+.bonus-summary-count{
+  font-size:14px;font-weight:900;color:var(--purple);
+  background:#fff;padding:3px 10px;border-radius:20px;
+  border:1.5px solid #C4B5FD;
+}
+
+/* ── 지역 관심 체크 ── */
+.region-section-card{
+  background:var(--surface);border-radius:var(--radius);
+  border:1.5px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;
+  margin-bottom:0.75rem;
+}
+.region-section-head{
+  background:linear-gradient(135deg,#0E7490,#06B6D4);
+  padding:0.875rem 1rem;
+}
+.region-section-head-title{font-size:13px;font-weight:900;color:#fff;margin-bottom:2px;}
+.region-section-head-sub{font-size:11px;color:rgba(255,255,255,0.7);}
+.region-check-grid{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  gap:0;
+}
+.region-check-item{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:0.5rem;
+  padding:1.25rem 0.75rem;
+  cursor:pointer;
+  border-right:1px solid var(--border);
+  transition:background 0.15s;
+  position:relative;
+}
+.region-check-item:last-child{border-right:none;}
+.region-check-item:active{background:var(--surface2);}
+.region-check-item.checked{background:#ECFEFF;}
+.region-check-emoji{font-size:26px;line-height:1;}
+.region-check-name{font-size:13px;font-weight:800;color:var(--text);}
+.region-check-count{font-size:11px;color:var(--text3);font-weight:600;}
+.region-checkbox{
+  width:22px;height:22px;border-radius:6px;
+  border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.18s;
+  background:var(--surface);
+  font-size:12px;
+}
+.region-check-item.checked .region-checkbox{
+  background:linear-gradient(135deg,#0E7490,#06B6D4);
+  border-color:#0E7490;color:#fff;
+  box-shadow:0 3px 10px rgba(14,116,144,0.35);
+}
+.region-check-item.checked .region-check-name{color:#0E7490;}
+.region-summary-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0.75rem 1rem;
+  background:#ECFEFF;
+  border-top:1px solid #A5F3FC;
+}
+.region-summary-text{font-size:12px;font-weight:700;color:#0E7490;}
+.region-summary-chips{display:flex;gap:0.375rem;flex-wrap:wrap;justify-content:flex-end;}
+.region-chip{
+  font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;
+  background:#fff;border:1.5px solid #67E8F9;color:#0E7490;
+}
+
+/* 관리자 패널 */
+.admin-hero{background:linear-gradient(135deg,#0B1F4B,#162B60);margin:-1rem -1rem 1rem;padding:1.25rem 1rem;display:flex;align-items:center;gap:0.75rem;}
+.admin-hero-icon{font-size:28px;}
+.admin-hero-name{font-size:15px;font-weight:900;color:#fff;}
+.admin-hero-sub{font-size:11px;color:rgba(255,255,255,0.55);}
+.admin-gold-badge{background:var(--gold);color:var(--navy);font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;margin-left:auto;}
+.admin-section{margin-bottom:1.25rem;}
+.admin-section-title{font-size:11px;font-weight:700;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-bottom:0.625rem;display:flex;align-items:center;gap:0.5rem;}
+.admin-section-title::after{content:'';flex:1;height:1px;background:var(--border);}
+.admin-btn{display:flex;align-items:center;gap:0.75rem;width:100%;padding:0.875rem 1rem;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px;font-weight:600;font-family:inherit;color:var(--text);cursor:pointer;margin-bottom:0.5rem;transition:all 0.15s;text-align:left;box-shadow:var(--shadow-sm);}
+.admin-btn:active{background:var(--surface2);transform:scale(0.98);}
+.admin-btn .btn-icon{font-size:20px;flex-shrink:0;}
+.admin-btn.primary{background:linear-gradient(135deg,var(--blue),var(--sky));border-color:var(--blue);color:#fff;box-shadow:0 4px 14px rgba(36,81,183,0.2);}
+.admin-btn.danger{background:var(--danger-bg);border-color:#FECACA;color:var(--danger);}
+.logout-btn{width:100%;padding:0.875rem;background:transparent;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px;font-weight:700;font-family:inherit;color:var(--danger);cursor:pointer;margin-top:0.5rem;transition:all 0.15s;}
+.logout-btn:active{background:var(--danger-bg);}
+
+.guest-hero{text-align:center;padding:3rem 1rem 2rem;}
+.guest-icon{font-size:72px;margin-bottom:0.75rem;}
+.guest-title{font-size:17px;font-weight:900;color:var(--text);margin-bottom:0.375rem;}
+.guest-sub{font-size:13px;color:var(--text2);margin-bottom:1.5rem;line-height:1.65;}
+
+.modal-backdrop{position:fixed;inset:0;background:rgba(11,31,75,0.45);z-index:200;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.25s;backdrop-filter:blur(2px);}
+.modal-backdrop.open{opacity:1;pointer-events:all;}
+.modal{background:var(--surface);border-radius:24px 24px 0 0;padding:1.5rem 1.25rem;width:100%;max-width:480px;max-height:92vh;overflow-y:auto;transform:translateY(100%);transition:transform 0.32s cubic-bezier(0.4,0,0.2,1);padding-bottom:calc(1.5rem + env(safe-area-inset-bottom,0));}
+.modal-backdrop.open .modal{transform:translateY(0);}
+.modal-handle{width:36px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 1.25rem;}
+.modal-title{font-size:18px;font-weight:900;margin-bottom:1.25rem;color:var(--text);}
+.mfg{margin-bottom:0.875rem;}
+.mfg label{display:block;font-size:11px;font-weight:700;color:var(--text3);margin-bottom:0.375rem;letter-spacing:0.5px;text-transform:uppercase;}
+.mfg input,.mfg select,.mfg textarea{width:100%;padding:0.75rem 0.875rem;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px;font-family:inherit;color:var(--text);background:var(--surface2);outline:none;transition:border-color 0.2s;-webkit-appearance:none;}
+.mfg input:focus,.mfg select:focus,.mfg textarea:focus{border-color:var(--blue);background:#fff;}
+.mfg textarea{resize:none;min-height:80px;line-height:1.6;}
+.toggle-group{display:flex;gap:0.5rem;}
+.toggle-btn{flex:1;padding:0.625rem;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;background:var(--surface2);color:var(--text2);transition:all 0.15s;}
+.toggle-btn.active{border-color:var(--blue);color:var(--blue);background:#EEF3FF;}
+.modal-submit{width:100%;padding:0.9rem;background:linear-gradient(135deg,var(--blue),var(--sky));color:#fff;border:none;border-radius:var(--radius-sm);font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:0.5rem;transition:transform 0.1s;box-shadow:0 4px 14px rgba(36,81,183,0.25);}
+.modal-submit:active{transform:scale(0.98);}
+.modal-cancel{width:100%;padding:0.75rem;background:transparent;color:var(--text2);border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;margin-top:0.5rem;}
+
+.list-row{display:flex;align-items:center;justify-content:space-between;padding:0.75rem 0;border-bottom:1px solid var(--border);}
+.list-row:last-child{border-bottom:none;}
+.list-name{font-size:14px;font-weight:700;color:var(--text);}
+.list-sub{font-size:11px;color:var(--text3);}
+.list-actions{display:flex;gap:0.375rem;}
+.act-btn{padding:4px 10px;border-radius:7px;font-size:11px;font-weight:700;font-family:inherit;cursor:pointer;border:1.5px solid;transition:all 0.15s;}
+.act-btn.edit{background:var(--surface2);border-color:#C7D7F7;color:var(--blue);}
+.act-btn.del{background:var(--danger-bg);border-color:#FECACA;color:var(--danger);}
+
+.status-table{width:100%;border-collapse:collapse;font-size:12px;}
+.status-table th{background:#EEF3FF;color:var(--blue);font-weight:700;padding:0.5rem 0.75rem;text-align:left;border-bottom:2px solid #C7D7F7;}
+.status-table td{padding:0.5rem 0.75rem;border-bottom:1px solid var(--border);color:var(--text);}
+.status-table tr:last-child td{border-bottom:none;}
+.sdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle;}
+.sdot.done{background:var(--success);}
+.sdot.none{background:var(--border);}
+
+.empty-state{text-align:center;padding:3rem 1rem;color:var(--text2);}
+.empty-icon{font-size:48px;margin-bottom:0.75rem;}
+.empty-text{font-size:14px;font-weight:700;}
+.empty-sub{font-size:12px;color:var(--text3);margin-top:0.25rem;}
+
+.toast{position:fixed;bottom:5.5rem;left:50%;transform:translateX(-50%) translateY(16px);background:#0B1F4B;color:#fff;padding:0.625rem 1.25rem;border-radius:100px;font-size:13px;font-weight:600;z-index:400;opacity:0;transition:all 0.3s;white-space:nowrap;pointer-events:none;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+.pw-wrap{position:relative;}
+.pw-toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;color:var(--text3);}
+
+.link-btn{display:flex;align-items:center;gap:0.625rem;width:100%;padding:0.75rem 1rem;background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:13px;font-weight:700;font-family:inherit;color:var(--text);cursor:pointer;text-decoration:none;transition:all 0.15s;margin-top:0.5rem;}
+.link-btn:active{background:var(--border);}
+.link-btn .lb-icon{font-size:20px;flex-shrink:0;}
+.link-btn .lb-text{flex:1;}
+.link-btn .lb-arrow{color:var(--text3);font-size:14px;}
+</style>
+</head>
+<body>
+
+<!-- 로딩 -->
+<div id="loadingOverlay">
+  <div class="load-emblem">🏫</div>
+  <div class="load-title">용유중 진학도우미</div>
+  <div class="load-sub">고등학교 진학 정보를 한눈에</div>
+  <div class="load-bar"><div class="load-bar-fill"></div></div>
+</div>
+
+<!-- 로그인 -->
+<div id="loginScreen">
+  <div class="login-deco"></div>
+  <div class="login-deco2"></div>
+  <div class="login-top">
+    <div class="login-badge">🏫 용유중학교 공식</div>
+    <div class="login-main-title">용유중<br>진학도우미</div>
+    <div class="login-main-sub">고등학교 진학 정보를 한눈에 확인하세요</div>
+  </div>
+  <div class="login-card">
+    <div class="login-card-title">로그인</div>
+    <div class="login-error" id="loginError">아이디 또는 비밀번호가 올바르지 않습니다.</div>
+    <div class="fg">
+      <label>아이디</label>
+      <input type="text" id="loginId" placeholder="아이디를 입력하세요" autocomplete="off">
+    </div>
+    <div class="fg">
+      <label>비밀번호</label>
+      <input type="password" id="loginPw" placeholder="비밀번호를 입력하세요" autocomplete="off">
+    </div>
+    <button class="login-btn" onclick="doLogin()">로그인</button>
+    <div class="login-notice">관리자 계정으로 로그인하면 학교 정보를<br>추가·수정·삭제할 수 있습니다.</div>
+  </div>
+</div>
+
+<!-- 메인 앱 -->
+<div id="app">
+
+  <!-- 학교 상세 -->
+  <div id="schoolDetail">
+    <div class="detail-header">
+      <button class="back-btn" onclick="closeDetail()">←</button>
+      <div class="detail-school-name" id="detailName"></div>
+    </div>
+    <div class="detail-content" id="detailContent"></div>
+  </div>
+
+  <!-- 메인 뷰 -->
+  <div id="mainView">
+    <div class="header">
+      <div class="header-top">
+        <div class="header-brand">
+          <span class="header-icon">🏫</span>
+          <div>
+            <div class="header-title">용유중 진학도우미</div>
+          </div>
+        </div>
+        <div id="adminBadgeHeader" style="display:none;" class="header-badge">관리자</div>
+        <div id="userBadgeHeader" style="display:none;" class="header-user-badge"></div>
+      </div>
+      <div class="header-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="학교 이름 검색..." id="searchInput" oninput="onSearch()">
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- 홈 -->
+      <div class="page active" id="pageHome">
+        <div class="hero-banner" onclick="goToExplain()">
+          <div class="hero-label">📢 공지사항</div>
+          <div class="hero-title">입학설명회 일정 확인</div>
+          <div class="hero-sub">신청 기간을 놓치지 마세요!</div>
+          <div class="hero-arrow">→</div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-icon">🏫</div>
+            <div class="stat-label">등록된 학교</div>
+            <div class="stat-value" id="statTotal">0</div>
+            <div class="stat-unit">개교</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <div class="stat-label">입학설명회</div>
+            <div class="stat-value" id="statExplain">0</div>
+            <div class="stat-unit">건</div>
+          </div>
+        </div>
+
+        <div class="section-label">학교 유형별 보기</div>
+        <div class="category-grid">
+          <div class="category-card" onclick="goToList('일반고')">
+            <div class="cat-stripe c1"></div>
+            <div class="cat-emoji">🏫</div>
+            <div class="cat-name">일반고</div>
+            <div class="cat-count" id="cnt-일반고">0개교</div>
+          </div>
+          <div class="category-card" onclick="goToList('특성화고')">
+            <div class="cat-stripe c2"></div>
+            <div class="cat-emoji">🛠️</div>
+            <div class="cat-name">특성화고</div>
+            <div class="cat-count" id="cnt-특성화고">0개교</div>
+          </div>
+          <div class="category-card" onclick="goToList('특목고')">
+            <div class="cat-stripe c3"></div>
+            <div class="cat-emoji">🔬</div>
+            <div class="cat-name">특목고</div>
+            <div class="cat-count" id="cnt-특목고">0개교</div>
+          </div>
+          <div class="category-card" onclick="goToList('그 외')">
+            <div class="cat-stripe c4"></div>
+            <div class="cat-emoji">🌟</div>
+            <div class="cat-name">그 외</div>
+            <div class="cat-count" id="cnt-그 외">0개교</div>
+          </div>
+        </div>
+
+        <div class="section-label">최근 추가된 학교</div>
+        <div id="recentSchools"></div>
+      </div>
+
+      <!-- 학교 목록 -->
+      <div class="page" id="pageList">
+        <div id="filterLabel" style="font-size:18px;font-weight:900;color:var(--text);margin-bottom:0.75rem;display:none;"></div>
+        <div class="filter-bar" id="regionFilter">
+          <button class="filter-chip active" onclick="setRegion('전체')">전체</button>
+          <button class="filter-chip" onclick="setRegion('수도권')">수도권</button>
+          <button class="filter-chip" onclick="setRegion('경기도')">경기도</button>
+          <button class="filter-chip" onclick="setRegion('지방')">지방</button>
+        </div>
+        <div id="schoolList"></div>
+      </div>
+
+      <!-- 설명회 -->
+      <div class="page" id="pageExplain">
+        <div class="section-label">입학설명회 일정</div>
+        <div id="explainList"></div>
+
+        <!-- ★ 가산점 체크 섹션 ★ -->
+        <div class="section-label" style="margin-top:1.25rem;">⭐ 가산점 설명회 참가 체크</div>
+        <div id="bonusSection"></div>
+
+        <!-- ★ 지역 관심 체크 섹션 ★ -->
+        <div class="section-label" style="margin-top:1.25rem;">📍 관심 지역 체크</div>
+        <div id="regionCheckSection"></div>
+      </div>
+
+      <!-- 관리/마이페이지 -->
+      <div class="page" id="pageAdmin">
+        <div id="adminPanel" style="display:none;">
+          <div class="admin-hero">
+            <div class="admin-hero-icon">⚙️</div>
+            <div>
+              <div class="admin-hero-name">관리자 패널</div>
+              <div class="admin-hero-sub">용유중 진학도우미 관리</div>
+            </div>
+            <div class="admin-gold-badge">ADMIN</div>
+          </div>
+          <div class="admin-section">
+            <div class="admin-section-title">학교 관리</div>
+            <button class="admin-btn primary" onclick="openAddSchool()"><span class="btn-icon">➕</span>학교 추가하기</button>
+            <button class="admin-btn" onclick="openManageSchools()"><span class="btn-icon">📋</span>전체 학교 목록 관리</button>
+          </div>
+          <div class="admin-section">
+            <div class="admin-section-title">입학설명회 관리</div>
+            <button class="admin-btn primary" onclick="openAddExplain()"><span class="btn-icon">📅</span>입학설명회 추가하기</button>
+            <button class="admin-btn" onclick="openManageExplains()"><span class="btn-icon">📋</span>설명회 목록 관리</button>
+            <button class="admin-btn" onclick="openApplyStatus()"><span class="btn-icon">📊</span>학생 신청 현황 보기</button>
+          </div>
+          <div class="admin-section">
+            <div class="admin-section-title">학생 계정 관리</div>
+            <button class="admin-btn primary" onclick="openAddStudent()"><span class="btn-icon">👤</span>학생 계정 추가하기</button>
+            <button class="admin-btn" onclick="openManageStudents()"><span class="btn-icon">📋</span>학생 계정 목록 관리</button>
+          </div>
+          <div class="admin-section">
+            <div class="admin-section-title">계정 설정</div>
+            <button class="admin-btn" onclick="openChangePw()"><span class="btn-icon">🔒</span>관리자 비밀번호 변경</button>
+          </div>
+          <div class="admin-section">
+            <div class="admin-section-title">데이터 관리</div>
+            <button class="admin-btn danger" onclick="resetAllData()"><span class="btn-icon">🗑️</span>모든 데이터 초기화</button>
+          </div>
+          <button class="logout-btn" onclick="doLogout()">🚪 로그아웃</button>
+        </div>
+
+        <div id="guestPanel">
+          <div class="guest-hero">
+            <div class="guest-icon">🔒</div>
+            <div class="guest-title">관리자 전용 메뉴</div>
+            <div class="guest-sub">관리자로 로그인해야<br>학교 정보를 수정할 수 있습니다.</div>
+            <button class="login-btn" onclick="doLogout()" style="max-width:260px;margin:0 auto;display:block;">관리자 로그인하기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" onclick="showPage('pageHome',this)">
+        <span class="nav-icon">🏠</span>홈<div class="nav-dot"></div>
+      </button>
+      <button class="nav-item" onclick="showPage('pageList',this)">
+        <span class="nav-icon">🔍</span>학교목록<div class="nav-dot"></div>
+      </button>
+      <button class="nav-item" onclick="showPage('pageExplain',this)">
+        <span class="nav-icon">📅</span>설명회<div class="nav-dot"></div>
+      </button>
+      <button class="nav-item" onclick="showPage('pageAdmin',this)">
+        <span class="nav-icon">⚙️</span>관리<div class="nav-dot"></div>
+      </button>
+    </nav>
+  </div>
+</div>
+
+<!-- 모달: 학교 추가/수정 -->
+<div class="modal-backdrop" id="modalAddSchool">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="addSchoolTitle">학교 추가</div>
+    <div class="mfg"><label>학교 이름 *</label><input type="text" id="inputSchoolName" placeholder="예: 서울과학고등학교"></div>
+    <div class="mfg"><label>학교 유형 *</label>
+      <select id="inputSchoolType">
+        <option value="">선택하세요</option>
+        <option value="일반고">일반고</option>
+        <option value="특성화고">특성화고</option>
+        <option value="특목고">특목고</option>
+        <option value="그 외">그 외</option>
+      </select>
+    </div>
+    <div class="mfg"><label>지역 *</label>
+      <select id="inputSchoolRegion">
+        <option value="">선택하세요</option>
+        <option value="수도권">수도권</option>
+        <option value="경기도">경기도</option>
+        <option value="지방">지방</option>
+      </select>
+    </div>
+    <div class="mfg"><label>학교 특징 / 설명</label><textarea id="inputSchoolDesc" placeholder="학교의 주요 특징을 입력하세요..."></textarea></div>
+    <div class="mfg"><label>기숙사</label>
+      <div class="toggle-group">
+        <button class="toggle-btn active" id="dormYes" onclick="toggleDorm(true)">🏠 있음</button>
+        <button class="toggle-btn" id="dormNo" onclick="toggleDorm(false)">❌ 없음</button>
+      </div>
+    </div>
+    <div class="mfg"><label>통학버스</label>
+      <div class="toggle-group">
+        <button class="toggle-btn active" id="busYes" onclick="toggleBus(true)">🚌 있음</button>
+        <button class="toggle-btn" id="busNo" onclick="toggleBus(false)">❌ 없음</button>
+      </div>
+    </div>
+    <div class="mfg"><label>학교 홈페이지 주소</label><input type="url" id="inputSchoolUrl" placeholder="https://..."></div>
+    <div class="mfg"><label>학교 소개 쇼츠 링크 (유튜브 등)</label><input type="url" id="inputSchoolShorts" placeholder="https://youtube.com/shorts/..."></div>
+    <div class="mfg"><label>포스터 이미지 URL</label><input type="url" id="inputSchoolPoster" placeholder="이미지 주소 입력..."></div>
+    <button class="modal-submit" onclick="submitSchool()">저장하기</button>
+    <button class="modal-cancel" onclick="closeModal('modalAddSchool')">취소</button>
+  </div>
+</div>
+
+<!-- 모달: 입학설명회 추가 -->
+<div class="modal-backdrop" id="modalAddExplain">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="addExplainTitle">입학설명회 추가</div>
+    <div class="mfg"><label>학교 이름 *</label><input type="text" id="inputExplainSchool" placeholder="예: 서울과학고등학교"></div>
+    <div class="mfg"><label>설명회 제목 *</label><input type="text" id="inputExplainTitle2" placeholder="예: 2025 입학설명회"></div>
+    <div class="mfg"><label>설명회 일시 *</label><input type="text" id="inputExplainDate" placeholder="예: 2025.03.15 토요일 14:00"></div>
+    <div class="mfg"><label>신청 기간</label><input type="text" id="inputExplainApplyPeriod" placeholder="예: 2025.03.01 ~ 2025.03.10"></div>
+    <div class="mfg"><label>신청 링크</label><input type="url" id="inputExplainLink" placeholder="https://..."></div>
+    <div class="mfg"><label>가산점 여부</label>
+      <div class="toggle-group">
+        <button class="toggle-btn active" id="bonusYes" onclick="toggleBonus(true)">⭐ 있음</button>
+        <button class="toggle-btn" id="bonusNo" onclick="toggleBonus(false)">없음</button>
+      </div>
+    </div>
+    <div class="mfg"><label>포스터 이미지 URL</label><input type="url" id="inputExplainPoster" placeholder="이미지 주소 입력..."></div>
+    <div class="mfg"><label>기타 안내사항</label><textarea id="inputExplainNote" placeholder="추가 안내사항 입력..."></textarea></div>
+    <button class="modal-submit" onclick="submitExplain()">저장하기</button>
+    <button class="modal-cancel" onclick="closeModal('modalAddExplain')">취소</button>
+  </div>
+</div>
+
+<!-- 모달: 학교 목록 관리 -->
+<div class="modal-backdrop" id="modalManageSchools">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">학교 목록 관리</div>
+    <div id="manageSchoolList"></div>
+    <button class="modal-cancel" onclick="closeModal('modalManageSchools')" style="margin-top:1rem;">닫기</button>
+  </div>
+</div>
+
+<!-- 모달: 설명회 목록 관리 -->
+<div class="modal-backdrop" id="modalManageExplains">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">설명회 목록 관리</div>
+    <div id="manageExplainList"></div>
+    <button class="modal-cancel" onclick="closeModal('modalManageExplains')" style="margin-top:1rem;">닫기</button>
+  </div>
+</div>
+
+<!-- 모달: 학생 계정 추가 -->
+<div class="modal-backdrop" id="modalAddStudent">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">학생 계정 추가</div>
+    <div class="mfg"><label>학생 아이디 *</label><input type="text" id="inputStudentId" placeholder="예: student01" autocomplete="off"></div>
+    <div class="mfg"><label>비밀번호 *</label>
+      <div class="pw-wrap">
+        <input type="password" id="inputStudentPw" placeholder="비밀번호를 설정하세요" autocomplete="off">
+        <button class="pw-toggle" onclick="togglePwVis('inputStudentPw')">👁</button>
+      </div>
+    </div>
+    <button class="modal-submit" onclick="submitAddStudent()">추가하기</button>
+    <button class="modal-cancel" onclick="closeModal('modalAddStudent')">취소</button>
+  </div>
+</div>
+
+<!-- 모달: 학생 계정 목록 -->
+<div class="modal-backdrop" id="modalManageStudents">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">학생 계정 목록</div>
+    <div id="manageStudentList"></div>
+    <button class="modal-cancel" onclick="closeModal('modalManageStudents')" style="margin-top:1rem;">닫기</button>
+  </div>
+</div>
+
+<!-- 모달: 신청 현황 -->
+<div class="modal-backdrop" id="modalApplyStatus">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">📊 학생 신청 현황</div>
+    <div id="applyStatusContent"></div>
+    <button class="modal-cancel" onclick="closeModal('modalApplyStatus')" style="margin-top:1rem;">닫기</button>
+  </div>
+</div>
+
+<!-- 모달: 비밀번호 변경 -->
+<div class="modal-backdrop" id="modalChangePw">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">비밀번호 변경</div>
+    <div class="mfg"><label>현재 비밀번호</label>
+      <div class="pw-wrap"><input type="password" id="inputCurrentPw" placeholder="현재 비밀번호"><button class="pw-toggle" onclick="togglePwVis('inputCurrentPw')">👁</button></div>
+    </div>
+    <div class="mfg"><label>새 비밀번호</label>
+      <div class="pw-wrap"><input type="password" id="inputNewPw" placeholder="새 비밀번호"><button class="pw-toggle" onclick="togglePwVis('inputNewPw')">👁</button></div>
+    </div>
+    <div class="mfg"><label>새 비밀번호 확인</label>
+      <div class="pw-wrap"><input type="password" id="inputNewPw2" placeholder="새 비밀번호 재입력"><button class="pw-toggle" onclick="togglePwVis('inputNewPw2')">👁</button></div>
+    </div>
+    <button class="modal-submit" onclick="submitChangePw()">변경하기</button>
+    <button class="modal-cancel" onclick="closeModal('modalChangePw')">취소</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── 상태 ──
+const ADMIN_ID = '임성완';
+
+// ── 스토리지 (localStorage 불가 환경 대응: sessionStorage → 메모리 순으로 폴백) ──
+const Store = (() => {
+  const KEY = 'yongyuHelper';
+  // 1순위: localStorage
+  // 2순위: sessionStorage
+  // 3순위: 메모리(window.__appStore)
+  function getEngine() {
+    try { localStorage.setItem('__t','1'); localStorage.removeItem('__t'); return localStorage; } catch(e) {}
+    try { sessionStorage.setItem('__t','1'); sessionStorage.removeItem('__t'); return sessionStorage; } catch(e) {}
+    return null;
+  }
+  const engine = getEngine();
+  window.__appStore = window.__appStore || null; // 메모리 폴백
+
+  return {
+    save(data) {
+      const str = JSON.stringify(data);
+      if (engine) { try { engine.setItem(KEY, str); } catch(e) {} }
+      window.__appStore = str; // 항상 메모리에도 저장
+    },
+    load() {
+      // 메모리 우선 (같은 탭 내에서는 가장 신뢰)
+      if (window.__appStore) { try { return JSON.parse(window.__appStore); } catch(e) {} }
+      if (engine) { try { const r = engine.getItem(KEY); return r ? JSON.parse(r) : null; } catch(e) {} }
+      return null;
+    },
+    clear() {
+      window.__appStore = null;
+      if (engine) { try { engine.removeItem(KEY); } catch(e) {} }
+    }
+  };
+})();
+
+const DEFAULT_SCHOOLS = [
+  { name:'서울외국어고등학교', type:'특목고', region:'수도권', desc:'외국어에 특화된 교육과정을 운영하는 특수목적고등학교입니다. 다양한 외국어 전공과 국제 교류 프로그램이 활성화되어 있습니다.', dorm:true, bus:false, url:'', shorts:'', poster:'' },
+  { name:'경기과학고등학교', type:'특목고', region:'경기도', desc:'과학 영재 교육을 위한 특수목적고등학교로, 첨단 실험 시설과 우수한 교수진을 보유하고 있습니다.', dorm:true, bus:true, url:'', shorts:'', poster:'' },
+  { name:'한국디자인고등학교', type:'특성화고', region:'수도권', desc:'디자인 분야의 전문 인재를 양성하는 특성화 고등학교입니다. 실무 중심의 교육과정을 운영합니다.', dorm:false, bus:true, url:'', shorts:'', poster:'' },
+];
+
+function getDefaults() {
+  return {
+    adminPw: '1234',
+    schools: JSON.parse(JSON.stringify(DEFAULT_SCHOOLS)),
+    explains: [],
+    students: [],
+    applyStatus: {},
+    bonusChecked: {},
+    regionChecked: {}
+  };
+}
+
+// 저장 데이터 복원 (없으면 기본값)
+const _saved = Store.load();
+const _init  = Object.assign(getDefaults(), _saved || {});
+
+let adminPw       = _init.adminPw;
+let schools       = _init.schools;
+let explains      = _init.explains;
+let students      = _init.students;
+let applyStatus   = _init.applyStatus;
+let bonusChecked  = _init.bonusChecked;
+let regionChecked = _init.regionChecked;
+
+function appSave() {
+  Store.save({ adminPw, schools, explains, students, applyStatus, bonusChecked, regionChecked });
+  // 저장 즉시 검증
+  const verify = Store.load();
+  if (!verify) console.warn('[appSave] 저장 후 재로드 실패 - 스토리지 불가 환경');
+}
+
+let isAdmin = false;
+let currentUser = '';
+let currentType = '';
+let currentRegion = '전체';
+let editingSchoolIdx = -1;
+let dormVal = true, busVal = true, bonusVal = true;
+
+// ── 초기화 ──
+window.onload = () => {
+  setTimeout(() => {
+    document.getElementById('loadingOverlay').style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'flex';
+  }, 1500);
 };
 
-// 목록 페이지 진입시 초기화
-const origShowPage = showPage;
-window.showPage = function(pageId, btn) {
+// ── 현재 체크 키 (로그인한 사용자 ID 또는 'guest') ──
+function getBonusKey() {
+  if (isAdmin) return 'admin';
+  if (currentUser) return currentUser;
+  return 'guest';
+}
+
+// ── 로그인 ──
+function doLogin() {
+  const id = document.getElementById('loginId').value.trim();
+  const pw = document.getElementById('loginPw').value;
+  const errEl = document.getElementById('loginError');
+
+  if (id === ADMIN_ID && pw === adminPw) {
+    isAdmin = true; currentUser = '';
+    errEl.style.display = 'none';
+    enterApp(true);
+    showToast('관리자로 로그인했습니다 👋');
+    return;
+  }
+  const student = students.find(s => s.id === id && s.pw === pw);
+  if (student) {
+    isAdmin = false; currentUser = id;
+    errEl.style.display = 'none';
+    enterApp(false);
+    showToast(id + '님 환영합니다 👋');
+    return;
+  }
+  errEl.textContent = id && pw ? '아이디 또는 비밀번호가 올바르지 않습니다.' : '아이디와 비밀번호를 입력하세요.';
+  errEl.style.display = 'block';
+}
+
+function enterApp(admin) {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('app').style.cssText = 'display:flex;flex-direction:column;min-height:100vh;';
+  document.getElementById('adminBadgeHeader').style.display = admin ? 'block' : 'none';
+  const ub = document.getElementById('userBadgeHeader');
+  if (!admin && currentUser) { ub.textContent = '👤 ' + currentUser; ub.style.display = 'block'; }
+  else { ub.style.display = 'none'; }
+  document.getElementById('adminPanel').style.display = admin ? 'block' : 'none';
+  document.getElementById('guestPanel').style.display = admin ? 'none' : 'block';
+  renderAll();
+  renderRegionCheck();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('loginScreen').style.display !== 'none') doLogin();
+});
+
+function doLogout() {
+  isAdmin = false; currentUser = '';
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('loginScreen').style.cssText = 'display:flex;';
+  document.getElementById('loginId').value = '';
+  document.getElementById('loginPw').value = '';
+  document.getElementById('loginError').style.display = 'none';
+}
+
+// ── 렌더 ──
+function renderAll() { renderHome(); renderSchoolList(); renderExplains(); renderRegionCheck(); }
+
+function renderHome() {
+  document.getElementById('statTotal').textContent = schools.length;
+  document.getElementById('statExplain').textContent = explains.length;
+  ['일반고','특성화고','특목고','그 외'].forEach(t => {
+    const el = document.getElementById('cnt-' + t);
+    if (el) el.textContent = schools.filter(s => s.type === t).length + '개교';
+  });
+  const recent = [...schools].slice(-3).reverse();
+  const el = document.getElementById('recentSchools');
+  el.innerHTML = recent.length === 0
+    ? `<div class="empty-state"><div class="empty-icon">🏫</div><div class="empty-text">등록된 학교가 없습니다</div><div class="empty-sub">관리자가 추가할 수 있어요</div></div>`
+    : recent.map(s => schoolCardHtml(s, schools.indexOf(s))).join('');
+}
+
+function renderSchoolList() {
+  let filtered = schools;
+  if (currentType) filtered = filtered.filter(s => s.type === currentType);
+  if (currentRegion !== '전체') filtered = filtered.filter(s => s.region === currentRegion);
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  if (q) filtered = filtered.filter(s => s.name.toLowerCase().includes(q));
+  const el = document.getElementById('schoolList');
+  el.innerHTML = filtered.length === 0
+    ? `<div class="empty-state"><div class="empty-icon">🔍</div><div class="empty-text">검색 결과가 없습니다</div><div class="empty-sub">다른 조건으로 검색해보세요</div></div>`
+    : filtered.map(s => schoolCardHtml(s, schools.indexOf(s))).join('');
+}
+
+function typeStyle(t) {
+  const m = { '일반고':'background:#EEF3FF;color:#2451B7', '특성화고':'background:#D5F5E8;color:#0E9F6E', '특목고':'background:#EEE9FB;color:#6B4FBB', '그 외':'background:#FEF0DC;color:#E07B1A' };
+  return m[t] || '';
+}
+
+function schoolCardHtml(s, idx) {
+  return `<div class="school-card" onclick="openDetail(${idx})">
+    <div class="school-header">
+      <div class="school-name">${s.name}</div>
+      <span class="type-pill" style="${typeStyle(s.type)}">${s.type}</span>
+    </div>
+    <div class="school-desc">${s.desc || '학교 설명이 없습니다.'}</div>
+    <div class="school-tags">
+      <span class="tag tag-gold">📍 ${s.region}</span>
+      ${s.dorm ? '<span class="tag tag-blue">🏠 기숙사 있음</span>' : '<span class="tag tag-gray">기숙사 없음</span>'}
+      ${s.bus ? '<span class="tag tag-green">🚌 통학버스 있음</span>' : '<span class="tag tag-gray">통학버스 없음</span>'}
+    </div>
+  </div>`;
+}
+
+// ── 설명회 + 가산점 체크 렌더 ──
+function renderExplains() {
+  const el = document.getElementById('explainList');
+  const bonusEl = document.getElementById('bonusSection');
+
+  // 설명회 목록
+  if (explains.length === 0) {
+    el.innerHTML = `<div class="empty-state"><div class="empty-icon">📅</div><div class="empty-text">등록된 설명회가 없습니다</div><div class="empty-sub">관리자가 추가할 수 있어요</div></div>`;
+  } else {
+    el.innerHTML = explains.map((e, i) => {
+      const applied = currentUser && applyStatus[currentUser] && applyStatus[currentUser][i];
+      let applyBtnHtml = '';
+      if (currentUser) {
+        applyBtnHtml = `<button class="big-btn ${applied ? 'success' : 'primary'}" onclick="event.stopPropagation();toggleApply(${i})">
+          ${applied ? '✅ 신청 완료 (취소하기)' : '📝 신청하기'}
+        </button>`;
+      } else if (e.link) {
+        applyBtnHtml = `<a href="${e.link}" target="_blank" class="big-btn primary" style="display:block;text-decoration:none;">신청하러 가기 →</a>`;
+      } else {
+        applyBtnHtml = `<button class="big-btn disabled" disabled>신청 링크 미등록</button>`;
+      }
+      return `<div class="explain-card">
+        ${e.poster ? `<div class="poster-box" style="margin-bottom:0.875rem;min-height:180px;"><img src="${e.poster}" alt="포스터" onerror="this.parentNode.innerHTML='<div class=\\'poster-ph\\'>📋</div><div class=\\'poster-ph-text\\'>포스터 없음</div>'"></div>` : ''}
+        <div class="explain-school-name">${e.school}${e.bonus ? ' <span style="font-size:13px;vertical-align:middle;">⭐</span>' : ''}</div>
+        ${e.title ? `<div class="explain-row"><span class="explain-lbl">설명회명</span><span class="explain-val">${e.title}</span></div>` : ''}
+        <div class="explain-row"><span class="explain-lbl">일시</span><span class="explain-val">${e.date || '미정'}</span></div>
+        ${e.applyPeriod ? `<div class="explain-row"><span class="explain-lbl">신청기간</span><span class="explain-val">${e.applyPeriod}</span></div>` : ''}
+        ${e.link ? `<div class="explain-row"><span class="explain-lbl">신청링크</span><span class="explain-val"><a href="${e.link}" target="_blank" style="color:var(--blue);font-weight:700;word-break:break-all;">링크 바로가기 →</a></span></div>` : ''}
+        <div class="explain-row"><span class="explain-lbl">가산점</span><span class="explain-val" style="${e.bonus ? 'color:var(--gold);font-weight:700;' : ''}">${e.bonus ? '⭐ 가산점 있음' : '없음'}</span></div>
+        ${e.note ? `<div class="explain-row"><span class="explain-lbl">안내사항</span><span class="explain-val">${e.note}</span></div>` : ''}
+        ${applyBtnHtml}
+        ${isAdmin ? `<button class="modal-cancel" style="margin-top:0.375rem;" onclick="event.stopPropagation();deleteExplain(${i})">삭제</button>` : ''}
+      </div>`;
+    }).join('');
+  }
+
+  // ── 가산점 체크 섹션 ──
+  const bonusExplains = explains.map((e, i) => ({ e, i })).filter(({ e }) => e.bonus);
+  const key = getBonusKey();
+  if (!bonusChecked[key]) bonusChecked[key] = {};
+
+  if (bonusExplains.length === 0) {
+    bonusEl.innerHTML = `<div class="empty-state" style="padding:2rem 1rem;">
+      <div class="empty-icon">⭐</div>
+      <div class="empty-text">가산점 설명회가 없습니다</div>
+      <div class="empty-sub">가산점 있는 설명회가 추가되면 여기서 참가 여부를 체크하세요</div>
+    </div>`;
+    return;
+  }
+
+  const total = bonusExplains.length;
+  const checkedCount = bonusExplains.filter(({ i }) => bonusChecked[key][i]).length;
+  const pct = total > 0 ? Math.round(checkedCount / total * 100) : 0;
+
+  bonusEl.innerHTML = `
+    <div class="bonus-section-card">
+      <div class="bonus-section-head">
+        <div>
+          <div class="bonus-section-head-title">⭐ 가산점 설명회 참가 체크</div>
+          <div class="bonus-section-head-sub">${checkedCount}/${total}개 참가 완료</div>
+          <div class="bonus-progress-bar-wrap">
+            <div class="bonus-progress-bar" style="width:${pct}%"></div>
+          </div>
+        </div>
+      </div>
+      ${bonusExplains.map(({ e, i }) => {
+        const checked = bonusChecked[key][i];
+        return `<div class="check-row" onclick="toggleBonusCheck(${i})">
+          <div class="check-row-info">
+            <div class="check-school">${e.school}</div>
+            <div class="check-tags">
+              ${e.date ? `<span class="check-tag check-tag-date">📅 ${e.date}</span>` : ''}
+              <span class="check-tag check-tag-gold">⭐ 가산점</span>
+              ${e.title ? `<span class="check-tag check-tag-date">${e.title}</span>` : ''}
+            </div>
+          </div>
+          <div class="checkbox ${checked ? 'checked' : ''}">${checked ? '✓' : ''}</div>
+        </div>`;
+      }).join('')}
+      <div class="bonus-summary-row">
+        <div class="bonus-summary-text">참가 완료한 가산점 설명회</div>
+        <div class="bonus-summary-count">✅ ${checkedCount}개</div>
+      </div>
+    </div>`;
+}
+
+// ── 학생 신청 토글 ──
+function toggleApply(explainIdx) {
+  if (!currentUser) return;
+  if (!applyStatus[currentUser]) applyStatus[currentUser] = {};
+  applyStatus[currentUser][explainIdx] = !applyStatus[currentUser][explainIdx];
+  appSave();
+  showToast(applyStatus[currentUser][explainIdx] ? '신청 완료! ✅' : '신청이 취소되었습니다');
+  renderExplains();
+}
+
+// ── 가산점 체크 토글 ──
+function toggleBonusCheck(idx) {
+  const key = getBonusKey();
+  if (!bonusChecked[key]) bonusChecked[key] = {};
+  bonusChecked[key][idx] = !bonusChecked[key][idx];
+  appSave(); renderExplains();
+  showToast(bonusChecked[key][idx] ? '참가 체크 완료! ⭐' : '체크가 해제되었습니다');
+}
+
+// ── 지역 관심 체크 토글 ──
+function toggleRegionCheck(region) {
+  const key = getBonusKey();
+  if (!regionChecked[key]) regionChecked[key] = {};
+  regionChecked[key][region] = !regionChecked[key][region];
+  appSave(); renderRegionCheck();
+  const checked = regionChecked[key][region];
+  showToast(checked ? region + ' 관심 지역 등록! 📍' : region + ' 관심 지역 해제');
+}
+
+// ── 지역 관심 체크 렌더 ──
+function renderRegionCheck() {
+  const el = document.getElementById('regionCheckSection');
+  if (!el) return;
+  const key = getBonusKey();
+  if (!regionChecked[key]) regionChecked[key] = {};
+  const rc = regionChecked[key];
+
+  const regions = [
+    { name:'수도권', emoji:'🏙️', desc:'서울·인천 등' },
+    { name:'경기도', emoji:'🌳', desc:'경기 전역' },
+    { name:'지방',   emoji:'🌄', desc:'지방 광역시 등' },
+  ];
+
+  const checkedRegions = regions.filter(r => rc[r.name]);
+
+  el.innerHTML = `
+    <div class="region-section-card">
+      <div class="region-section-head">
+        <div class="region-section-head-title">📍 관심 지역 체크</div>
+        <div class="region-section-head-sub">진학 희망 지역을 선택해두세요</div>
+      </div>
+      <div class="region-check-grid">
+        ${regions.map(r => {
+          const isChecked = !!rc[r.name];
+          const schoolCount = schools.filter(s => s.region === r.name).length;
+          return `<div class="region-check-item ${isChecked ? 'checked' : ''}" onclick="toggleRegionCheck('${r.name}')">
+            <div class="region-check-emoji">${r.emoji}</div>
+            <div class="region-check-name">${r.name}</div>
+            <div class="region-check-count">학교 ${schoolCount}개</div>
+            <div class="region-checkbox">${isChecked ? '✓' : ''}</div>
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="region-summary-row">
+        <div class="region-summary-text">
+          ${checkedRegions.length === 0 ? '관심 지역을 선택해주세요' : '관심 지역 ' + checkedRegions.length + '곳 선택됨'}
+        </div>
+        <div class="region-summary-chips">
+          ${checkedRegions.map(r => `<span class="region-chip">${r.emoji} ${r.name}</span>`).join('')}
+        </div>
+      </div>
+    </div>`;
+}
+
+// ── 상세 ──
+function openDetail(idx) {
+  const s = schools[idx];
+  document.getElementById('detailName').textContent = s.name;
+  const infoGrid = `
+    <div class="info-grid">
+      <div class="info-item"><div class="info-item-label">학교 유형</div><div class="info-item-value"><span style="font-size:12px;padding:3px 9px;border-radius:20px;${typeStyle(s.type)}">${s.type}</span></div></div>
+      <div class="info-item"><div class="info-item-label">지역</div><div class="info-item-value">📍 ${s.region}</div></div>
+      <div class="info-item"><div class="info-item-label">기숙사</div><div class="info-item-value ${s.dorm?'yes':'no'}">${s.dorm?'🏠 있음':'없음'}</div></div>
+      <div class="info-item"><div class="info-item-label">통학버스</div><div class="info-item-value ${s.bus?'yes':'no'}">${s.bus?'🚌 있음':'없음'}</div></div>
+    </div>`;
+  const posterHtml = s.poster
+    ? `<div class="detail-section"><div class="detail-section-title">포스터</div><div class="poster-box"><img src="${s.poster}" alt="포스터" onerror="this.parentNode.innerHTML='<div class=\\'poster-ph\\'>📋</div><div class=\\'poster-ph-text\\'>이미지 로드 실패</div>'"></div></div>`
+    : '';
+  const linksHtml = (s.url || s.shorts) ? `<div class="detail-section"><div class="detail-section-title">링크</div>
+    ${s.url ? `<a href="${s.url}" target="_blank" class="link-btn"><span class="lb-icon">🌐</span><span class="lb-text">학교 홈페이지</span><span class="lb-arrow">→</span></a>` : ''}
+    ${s.shorts ? `<a href="${s.shorts}" target="_blank" class="link-btn"><span class="lb-icon">▶️</span><span class="lb-text">학교 소개 영상 (쇼츠)</span><span class="lb-arrow">→</span></a>` : ''}
+  </div>` : '';
+  const adminHtml = isAdmin ? `<div class="detail-section">
+    <button class="admin-btn" onclick="openEditSchool(${idx})"><span class="btn-icon">✏️</span>학교 정보 수정</button>
+    <button class="admin-btn danger" onclick="deleteSchool(${idx})"><span class="btn-icon">🗑️</span>학교 삭제</button>
+  </div>` : '';
+  document.getElementById('detailContent').innerHTML = `
+    ${posterHtml}
+    <div class="detail-section"><div class="detail-section-title">학교 설명</div><div class="detail-desc-card">${s.desc || '등록된 설명이 없습니다.'}</div></div>
+    <div class="detail-section"><div class="detail-section-title">기본 정보</div>${infoGrid}</div>
+    ${linksHtml}${adminHtml}`;
+  document.getElementById('schoolDetail').style.cssText = 'display:flex;flex-direction:column;';
+  document.getElementById('mainView').style.display = 'none';
+}
+
+function closeDetail() {
+  document.getElementById('schoolDetail').style.display = 'none';
+  document.getElementById('mainView').style.display = 'block';
+}
+
+// ── 페이지 전환 ──
+function showPage(pageId, btn) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById(pageId).classList.add('active');
   document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
-  if (pageId === 'pageList') {
-    currentType = '';
-    const lbl = document.getElementById('filterLabel');
-    if (lbl) lbl.style.display = 'none';
-    updateRegionChips();
-  }
+  if (pageId === 'pageList') { currentType = ''; document.getElementById('filterLabel').style.display = 'none'; updateRegionChips(); }
   renderAll();
-};
+}
+
+function goToList(type) {
+  currentType = type; currentRegion = '전체';
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('pageList').classList.add('active');
+  const navBtns = document.querySelectorAll('.nav-item');
+  navBtns.forEach(b => b.classList.remove('active'));
+  navBtns[1].classList.add('active');
+  const lbl = document.getElementById('filterLabel');
+  lbl.textContent = type + ' 목록'; lbl.style.display = 'block';
+  updateRegionChips(); renderSchoolList();
+}
+
+function goToExplain() {
+  const navBtns = document.querySelectorAll('.nav-item');
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('pageExplain').classList.add('active');
+  navBtns.forEach(b => b.classList.remove('active'));
+  navBtns[2].classList.add('active');
+  renderAll();
+}
+
+function setRegion(r) { currentRegion = r; updateRegionChips(); renderSchoolList(); }
+function updateRegionChips() {
+  document.querySelectorAll('#regionFilter .filter-chip').forEach(c => {
+    c.classList.toggle('active', c.textContent === currentRegion);
+  });
+}
+function onSearch() { renderSchoolList(); renderHome(); }
+
+// ── 학교 추가/수정 ──
+function openAddSchool() {
+  editingSchoolIdx = -1;
+  document.getElementById('addSchoolTitle').textContent = '학교 추가';
+  ['inputSchoolName','inputSchoolUrl','inputSchoolShorts','inputSchoolPoster'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('inputSchoolDesc').value = '';
+  document.getElementById('inputSchoolType').value = '';
+  document.getElementById('inputSchoolRegion').value = '';
+  dormVal = true; busVal = true; updateDormBtns(); updateBusBtns();
+  openModal('modalAddSchool');
+}
+
+function openEditSchool(idx) {
+  editingSchoolIdx = idx;
+  const s = schools[idx];
+  document.getElementById('addSchoolTitle').textContent = '학교 수정';
+  document.getElementById('inputSchoolName').value = s.name;
+  document.getElementById('inputSchoolType').value = s.type;
+  document.getElementById('inputSchoolRegion').value = s.region;
+  document.getElementById('inputSchoolDesc').value = s.desc;
+  document.getElementById('inputSchoolUrl').value = s.url || '';
+  document.getElementById('inputSchoolShorts').value = s.shorts || '';
+  document.getElementById('inputSchoolPoster').value = s.poster || '';
+  dormVal = s.dorm; busVal = s.bus;
+  updateDormBtns(); updateBusBtns();
+  closeDetail(); openModal('modalAddSchool');
+}
+
+function toggleDorm(v) { dormVal = v; updateDormBtns(); }
+function toggleBus(v) { busVal = v; updateBusBtns(); }
+function toggleBonus(v) { bonusVal = v; updateBonusBtns(); }
+function updateDormBtns() {
+  document.getElementById('dormYes').classList.toggle('active', dormVal);
+  document.getElementById('dormNo').classList.toggle('active', !dormVal);
+}
+function updateBusBtns() {
+  document.getElementById('busYes').classList.toggle('active', busVal);
+  document.getElementById('busNo').classList.toggle('active', !busVal);
+}
+function updateBonusBtns() {
+  document.getElementById('bonusYes').classList.toggle('active', bonusVal);
+  document.getElementById('bonusNo').classList.toggle('active', !bonusVal);
+}
+
+function submitSchool() {
+  const name = document.getElementById('inputSchoolName').value.trim();
+  const type = document.getElementById('inputSchoolType').value;
+  const region = document.getElementById('inputSchoolRegion').value;
+  if (!name || !type || !region) { showToast('학교 이름, 유형, 지역은 필수입니다'); return; }
+  const school = {
+    name, type, region,
+    desc: document.getElementById('inputSchoolDesc').value.trim(),
+    dorm: dormVal, bus: busVal,
+    url: document.getElementById('inputSchoolUrl').value.trim(),
+    shorts: document.getElementById('inputSchoolShorts').value.trim(),
+    poster: document.getElementById('inputSchoolPoster').value.trim(),
+  };
+  if (editingSchoolIdx >= 0) { schools[editingSchoolIdx] = school; showToast('학교 정보가 수정되었습니다 ✅'); }
+  else { schools.push(school); showToast('학교가 추가되었습니다 🎉'); }
+  appSave(); closeModal('modalAddSchool'); renderAll();
+}
+
+function deleteSchool(idx) {
+  if (!confirm('"' + schools[idx].name + '"을 삭제하시겠습니까?')) return;
+  schools.splice(idx, 1); closeDetail(); appSave(); renderAll(); showToast('학교가 삭제되었습니다');
+}
+
+// ── 설명회 ──
+function openAddExplain() {
+  document.getElementById('addExplainTitle').textContent = '입학설명회 추가';
+  ['inputExplainSchool','inputExplainTitle2','inputExplainDate','inputExplainApplyPeriod','inputExplainLink','inputExplainPoster','inputExplainNote'].forEach(id => document.getElementById(id).value = '');
+  bonusVal = true; updateBonusBtns();
+  openModal('modalAddExplain');
+}
+
+function submitExplain() {
+  const school = document.getElementById('inputExplainSchool').value.trim();
+  const date = document.getElementById('inputExplainDate').value.trim();
+  if (!school || !date) { showToast('학교 이름과 일시는 필수입니다'); return; }
+  explains.push({
+    school, date,
+    title: document.getElementById('inputExplainTitle2').value.trim(),
+    applyPeriod: document.getElementById('inputExplainApplyPeriod').value.trim(),
+    link: document.getElementById('inputExplainLink').value.trim(),
+    poster: document.getElementById('inputExplainPoster').value.trim(),
+    bonus: bonusVal,
+    note: document.getElementById('inputExplainNote').value.trim(),
+  });
+  closeModal('modalAddExplain'); appSave(); renderAll(); showToast('설명회가 추가되었습니다 📅');
+}
+
+function deleteExplain(idx) {
+  if (!confirm('이 설명회를 삭제하시겠습니까?')) return;
+  for (const k in bonusChecked) delete bonusChecked[k][idx];
+  for (const sid in applyStatus) delete applyStatus[sid][idx];
+  explains.splice(idx, 1); appSave(); renderAll(); showToast('삭제되었습니다');
+}
+
+function openManageSchools() {
+  const el = document.getElementById('manageSchoolList');
+  el.innerHTML = schools.length === 0
+    ? `<div class="empty-state"><div class="empty-icon">🏫</div><div class="empty-text">등록된 학교가 없습니다</div></div>`
+    : schools.map((s, i) => `<div class="list-row">
+        <div><div class="list-name">${s.name}</div><div class="list-sub">${s.type} · ${s.region}</div></div>
+        <div class="list-actions">
+          <button class="act-btn edit" onclick="closeModal('modalManageSchools');openEditSchool(${i})">수정</button>
+          <button class="act-btn del" onclick="closeModal('modalManageSchools');deleteSchool(${i})">삭제</button>
+        </div>
+      </div>`).join('');
+  openModal('modalManageSchools');
+}
+
+function openManageExplains() {
+  const el = document.getElementById('manageExplainList');
+  el.innerHTML = explains.length === 0
+    ? `<div class="empty-state"><div class="empty-icon">📅</div><div class="empty-text">등록된 설명회가 없습니다</div></div>`
+    : explains.map((e, i) => `<div class="list-row">
+        <div><div class="list-name">${e.school} ${e.bonus ? '⭐' : ''}</div><div class="list-sub">${e.date || '날짜 미정'}</div></div>
+        <div class="list-actions"><button class="act-btn del" onclick="closeModal('modalManageExplains');deleteExplain(${i})">삭제</button></div>
+      </div>`).join('');
+  openModal('modalManageExplains');
+}
+
+// ── 학생 계정 ──
+function openAddStudent() {
+  document.getElementById('inputStudentId').value = '';
+  document.getElementById('inputStudentPw').value = '';
+  openModal('modalAddStudent');
+}
+function submitAddStudent() {
+  const id = document.getElementById('inputStudentId').value.trim();
+  const pw = document.getElementById('inputStudentPw').value;
+  if (!id) { showToast('아이디를 입력하세요'); return; }
+  if (!pw || pw.length < 4) { showToast('비밀번호는 4자 이상이어야 합니다'); return; }
+  if (id === ADMIN_ID) { showToast('관리자 아이디는 사용할 수 없습니다'); return; }
+  if (students.find(s => s.id === id)) { showToast('이미 존재하는 아이디입니다'); return; }
+  students.push({ id, pw });
+  appSave(); closeModal('modalAddStudent');
+  showToast('"' + id + '" 계정 추가 완료 👤');
+}
+function openManageStudents() {
+  const el = document.getElementById('manageStudentList');
+  if (students.length === 0) {
+    el.innerHTML = `<div class="empty-state"><div class="empty-icon">👤</div><div class="empty-text">등록된 학생이 없습니다</div><div class="empty-sub">학생 계정 추가하기 버튼을 눌러 추가하세요</div></div>`;
+  } else {
+    el.innerHTML = students.map((s, i) => `
+      <div class="list-row" style="flex-direction:column; align-items:stretch; gap:0.625rem; padding:0.875rem 0;">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <div>
+            <div class="list-name">👤 ${s.id}</div>
+            <div class="list-sub">비밀번호: ${'●'.repeat(Math.min(s.pw.length,8))}</div>
+          </div>
+          <button class="act-btn del" onclick="deleteStudent(${i})" style="padding:6px 14px; font-size:12px;">🗑️ 삭제</button>
+        </div>
+        <div style="display:flex; gap:0.375rem;">
+          <button class="act-btn edit" style="flex:1; text-align:center; padding:6px 0;"
+            onclick="openResetStudentPw(${i})">🔑 비밀번호 변경</button>
+        </div>
+      </div>`).join('');
+  }
+  openModal('modalManageStudents');
+}
+
+function openResetStudentPw(idx) {
+  const s = students[idx];
+  const newPw = prompt(`"${s.id}" 의 새 비밀번호를 입력하세요 (4자 이상):`);
+  if (newPw === null) return; // 취소
+  if (!newPw || newPw.length < 4) { showToast('비밀번호는 4자 이상이어야 합니다'); return; }
+  students[idx].pw = newPw;
+  appSave();
+  openManageStudents(); // 목록 새로고침
+  showToast('"' + s.id + '" 비밀번호 변경 완료 🔑');
+}
+
+function deleteStudent(idx) {
+  const sid = students[idx].id;
+  if (!confirm('"' + sid + '" 계정을 삭제하시겠습니까?\n해당 학생의 신청 및 체크 기록도 모두 삭제됩니다.')) return;
+  delete applyStatus[sid];
+  delete bonusChecked[sid];
+  delete regionChecked[sid];
+  students.splice(idx, 1);
+  appSave(); openManageStudents();
+  showToast('"' + sid + '" 계정이 삭제되었습니다');
+}
+
+// ── 신청 현황 ──
+function openApplyStatus() {
+  const el = document.getElementById('applyStatusContent');
+  if (explains.length === 0) {
+    el.innerHTML = `<div class="empty-state"><div class="empty-icon">📅</div><div class="empty-text">등록된 설명회가 없습니다</div></div>`;
+  } else if (students.length === 0) {
+    el.innerHTML = `<div class="empty-state"><div class="empty-icon">👤</div><div class="empty-text">등록된 학생이 없습니다</div></div>`;
+  } else {
+    let html = '';
+    explains.forEach((exp, ei) => {
+      html += `<div style="margin-bottom:1.25rem;">
+        <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:0.5rem;">
+          📅 ${exp.school}${exp.title ? ' · ' + exp.title : ''} ${exp.bonus ? '⭐' : ''}<br>
+          <span style="font-size:11px;color:var(--text3);font-weight:400;">${exp.date || '날짜 미정'}</span>
+        </div>
+        <div style="background:var(--surface);border-radius:var(--radius-sm);border:1px solid var(--border);overflow:hidden;">
+          <table class="status-table">
+            <thead><tr><th>학생</th><th>신청</th><th>가산점 체크</th></tr></thead>
+            <tbody>
+              ${students.map(st => {
+                const done = applyStatus[st.id] && applyStatus[st.id][ei];
+                const bDone = exp.bonus && bonusChecked[st.id] && bonusChecked[st.id][ei];
+                return `<tr>
+                  <td>${st.id}</td>
+                  <td><span class="sdot ${done?'done':'none'}"></span>${done ? '<span style="color:var(--success);font-weight:700;">완료</span>' : '<span style="color:var(--text3);">미신청</span>'}</td>
+                  <td>${exp.bonus ? (bDone ? '⭐ 체크' : '<span style="color:var(--text3);">미체크</span>') : '<span style="color:var(--text3);">해당없음</span>'}</td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+    });
+    el.innerHTML = html;
+  }
+  openModal('modalApplyStatus');
+}
+
+// ── 비밀번호 변경 ──
+function openChangePw() {
+  ['inputCurrentPw','inputNewPw','inputNewPw2'].forEach(id => document.getElementById(id).value = '');
+  openModal('modalChangePw');
+}
+function submitChangePw() {
+  const cur = document.getElementById('inputCurrentPw').value;
+  const nw = document.getElementById('inputNewPw').value;
+  const nw2 = document.getElementById('inputNewPw2').value;
+  if (cur !== adminPw) { showToast('현재 비밀번호가 올바르지 않습니다'); return; }
+  if (!nw || nw.length < 4) { showToast('새 비밀번호는 4자 이상이어야 합니다'); return; }
+  if (nw !== nw2) { showToast('새 비밀번호가 일치하지 않습니다'); return; }
+  adminPw = nw; appSave(); closeModal('modalChangePw'); showToast('비밀번호가 변경되었습니다 🔒');
+}
+function togglePwVis(id) {
+  const el = document.getElementById(id);
+  el.type = el.type === 'password' ? 'text' : 'password';
+}
+
+// ── 모달 ──
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-backdrop').forEach(bd => {
+  bd.addEventListener('click', e => { if (e.target === bd) bd.classList.remove('open'); });
+});
+
+// ── 전체 초기화 ──
+function resetAllData() {
+  if (!confirm('⚠️ 모든 학교, 설명회, 학생 계정 데이터가 삭제됩니다.\n정말 초기화하시겠습니까?')) return;
+  if (!confirm('마지막 확인: 이 작업은 되돌릴 수 없습니다. 계속하시겠습니까?')) return;
+
+  // 스토리지 완전 삭제
+  Store.clear();
+
+  // 변수 기본값으로 복원
+  const d   = getDefaults();
+  adminPw       = d.adminPw;
+  schools       = d.schools;
+  explains      = d.explains;
+  students      = d.students;
+  applyStatus   = d.applyStatus;
+  bonusChecked  = d.bonusChecked;
+  regionChecked = d.regionChecked;
+
+  // 기본값을 새로 저장
+  appSave();
+
+  // 화면 갱신
+  renderAll();
+  renderRegionCheck();
+
+  // 완료 팝업
+  showResetDonePopup();
+}
+
+function showResetDonePopup() {
+  // 기존 팝업이 있으면 제거
+  const existing = document.getElementById('resetDonePopup');
+  if (existing) existing.remove();
+
+  const popup = document.createElement('div');
+  popup.id = 'resetDonePopup';
+  popup.style.cssText = `
+    position:fixed; inset:0; z-index:9000;
+    background:rgba(11,31,75,0.55); backdrop-filter:blur(4px);
+    display:flex; align-items:center; justify-content:center; padding:1.5rem;
+  `;
+  popup.innerHTML = `
+    <div style="
+      background:#fff; border-radius:20px; padding:2rem 1.5rem;
+      max-width:320px; width:100%; text-align:center;
+      box-shadow:0 20px 60px rgba(11,31,75,0.25);
+      animation: popIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    ">
+      <div style="font-size:52px; margin-bottom:0.75rem;">✅</div>
+      <div style="font-size:18px; font-weight:900; color:#0B1F4B; margin-bottom:0.5rem;">
+        데이터가 초기화 되었습니다.
+      </div>
+      <div style="font-size:13px; color:#8A94B0; line-height:1.65; margin-bottom:1.5rem;">
+        모든 학교, 설명회, 학생 계정이<br>삭제되고 기본값으로 돌아왔습니다.<br>
+        관리자 비밀번호도 <b style="color:#2451B7;">1234</b>로 초기화되었습니다.
+      </div>
+      <button onclick="document.getElementById('resetDonePopup').remove()" style="
+        width:100%; padding:0.875rem;
+        background:linear-gradient(135deg,#2451B7,#4A9EFF);
+        color:#fff; border:none; border-radius:10px;
+        font-size:15px; font-weight:700; font-family:inherit; cursor:pointer;
+        box-shadow:0 4px 14px rgba(36,81,183,0.3);
+      ">확인</button>
+    </div>
+  `;
+  document.body.appendChild(popup);
+}
+
+// 팝업 애니메이션 키프레임 추가 (한 번만)
+(function() {
+  if (!document.getElementById('resetPopupStyle')) {
+    const s = document.createElement('style');
+    s.id = 'resetPopupStyle';
+    s.textContent = `@keyframes popIn { from { transform:scale(0.8); opacity:0; } to { transform:scale(1); opacity:1; } }`;
+    document.head.appendChild(s);
+  }
+})();
+
+// ── 토스트 ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
 </script>
 </body>
+</html>
 </html>
